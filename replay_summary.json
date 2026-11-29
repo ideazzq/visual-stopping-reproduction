@@ -1,0 +1,357 @@
+{
+  "table_1": {
+    "answer_agreement": {
+      "continued": {
+        "clevr": 16,
+        "gqa": 4
+      },
+      "attributed_calls": 303.0,
+      "final_correct": 118
+    },
+    "claim_compatibility": {
+      "continued": {
+        "clevr": 19,
+        "gqa": 5
+      },
+      "attributed_calls": 439.0,
+      "final_correct": 118
+    },
+    "eagle_spatial_claim": {
+      "continued": {
+        "clevr": 30,
+        "gqa": 31
+      },
+      "attributed_calls": 513.0,
+      "final_correct": 118
+    },
+    "generic_image_review": {
+      "continued": {
+        "clevr": 25,
+        "gqa": 11
+      },
+      "attributed_calls": 463.0,
+      "final_correct": 118
+    },
+    "task_sufficiency": {
+      "continued": {
+        "clevr": 26,
+        "gqa": 13
+      },
+      "attributed_calls": 469.0,
+      "final_correct": 118
+    }
+  },
+  "all_policy_final_answers_same": true,
+  "unresolved_final": 1,
+  "spatial_only_images": 37,
+  "spatial_only_image_calls": 74,
+  "additional_calls_per_image": 0.578125,
+  "bootstrapped_95_percent_interval": [
+    0.4375,
+    0.71875
+  ],
+  "verified_sufficient_pairs": 16,
+  "verified_sufficient_pair_calls": 32,
+  "table_2": {
+    "only_claim": {
+      "same": 31,
+      "alternative": 31,
+      "omitted_witness": 31,
+      "accept_alternative_and_reject_omission": 0
+    },
+    "geometry_and_claim": {
+      "same": 31,
+      "alternative": 0,
+      "omitted_witness": 0,
+      "accept_alternative_and_reject_omission": 0
+    },
+    "image_audit": {
+      "same": 29,
+      "alternative": 27,
+      "omitted_witness": 0,
+      "accept_alternative_and_reject_omission": 27
+    },
+    "qwen_image_audit": {
+      "same": 30,
+      "alternative": 27,
+      "omitted_witness": 28,
+      "accept_alternative_and_reject_omission": 2
+    }
+  },
+  "mixed_team": {
+    "images": 128,
+    "paired_grounded_packets": 123,
+    "recognized_agreements": 71,
+    "spatial_only_triggers": {
+      "clevr": 18,
+      "gqa": 14
+    }
+  },
+  "secondary_archived_summaries": {
+    "blind_judgments": {
+      "neutral": 296,
+      "diagnostic": 148
+    },
+    "revision_evidence_joint_summary": {
+      "NEUTRAL": {
+        "aligned_after": {
+          "images": 20,
+          "at_least_one_confirmed_repair": 1,
+          "at_least_one_confirmed_regression": 1,
+          "uncertain_transition": 9,
+          "both_remained_sufficient": 9
+        },
+        "all": {
+          "images": 37,
+          "at_least_one_confirmed_repair": 1,
+          "at_least_one_confirmed_regression": 1,
+          "uncertain_transition": 17,
+          "both_remained_sufficient": 17
+        },
+        "previously_verified_alternative": {
+          "images": 16,
+          "at_least_one_confirmed_repair": 0,
+          "at_least_one_confirmed_regression": 0,
+          "uncertain_transition": 5,
+          "both_remained_sufficient": 11
+        },
+        "unaligned_after": {
+          "images": 17,
+          "at_least_one_confirmed_repair": 0,
+          "at_least_one_confirmed_regression": 0,
+          "uncertain_transition": 8,
+          "both_remained_sufficient": 8
+        }
+      },
+      "DIAGNOSTIC": {
+        "aligned_after": {
+          "images": 20,
+          "at_least_one_confirmed_repair": 1,
+          "at_least_one_confirmed_regression": 1,
+          "uncertain_transition": 5,
+          "both_remained_sufficient": 13
+        },
+        "all": {
+          "images": 37,
+          "at_least_one_confirmed_repair": 1,
+          "at_least_one_confirmed_regression": 1,
+          "uncertain_transition": 15,
+          "both_remained_sufficient": 18
+        },
+        "previously_verified_alternative": {
+          "images": 16,
+          "at_least_one_confirmed_repair": 0,
+          "at_least_one_confirmed_regression": 0,
+          "uncertain_transition": 4,
+          "both_remained_sufficient": 12
+        },
+        "unaligned_after": {
+          "images": 17,
+          "at_least_one_confirmed_repair": 0,
+          "at_least_one_confirmed_regression": 0,
+          "uncertain_transition": 10,
+          "both_remained_sufficient": 5
+        }
+      }
+    },
+    "initial_evidence_concordance": {
+      "images": 37,
+      "initial_report_pairs": {
+        "gpt-6-astra": {
+          "certified_alternative": {
+            "both_sufficient": 15,
+            "some_insufficient": 1,
+            "uncertain": 0
+          },
+          "other_reviewed": {
+            "both_sufficient": 9,
+            "some_insufficient": 12,
+            "uncertain": 0
+          }
+        },
+        "gpt-6-sol": {
+          "certified_alternative": {
+            "both_sufficient": 14,
+            "some_insufficient": 2,
+            "uncertain": 0
+          },
+          "other_reviewed": {
+            "both_sufficient": 11,
+            "some_insufficient": 10,
+            "uncertain": 0
+          }
+        },
+        "both_agree": {
+          "certified_alternative": {
+            "both_sufficient": 13,
+            "some_insufficient": 0,
+            "uncertain": 3
+          },
+          "other_reviewed": {
+            "both_sufficient": 6,
+            "some_insufficient": 7,
+            "uncertain": 8
+          }
+        }
+      },
+      "concordant_alternative_pair_calls": 26,
+      "alternative_pairs_passing_both_model_judges": 13,
+      "concordant_alternative_pairs_by_dataset": {
+        "clevr": 4,
+        "gqa": 9
+      },
+      "sha256": {
+        "confirmation_v1/score_final_v1/SPATIAL_COST_DECOMPOSITION.json": "3b43a9bcce374eb66a6929a53c2b3f5147b4415591ad3a874399815da2e2f518",
+        "local_validation_v1/NEUTRAL_BLIND_RESULT.json": "285795267bd603787a688075a9319c3a35a193a6f63d93e811731c29e84993e5"
+      }
+    },
+    "source_annotation_crosscheck": {
+      "cases": [
+        {
+          "dataset": "gqa",
+          "question_id": "00599360",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "A": [
+              "1197583"
+            ],
+            "B": [
+              "1197585"
+            ]
+          }
+        },
+        {
+          "dataset": "gqa",
+          "question_id": "12334998",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "A": [
+              "2837444",
+              "2928369",
+              "3943516"
+            ],
+            "B": [
+              "2837444",
+              "3943516"
+            ]
+          }
+        },
+        {
+          "dataset": "clevr",
+          "question_id": "34731",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "A": [
+              6
+            ],
+            "B": [
+              5
+            ]
+          }
+        },
+        {
+          "dataset": "clevr",
+          "question_id": "95951",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "A": [
+              2
+            ],
+            "B": [
+              0,
+              1,
+              2,
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "dataset": "gqa",
+          "question_id": "0347856",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "A": [
+              "571836",
+              "571837"
+            ],
+            "B": [
+              "571836",
+              "571851"
+            ]
+          }
+        },
+        {
+          "dataset": "gqa",
+          "question_id": "11610182",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "B": [
+              "1610929"
+            ],
+            "A": [
+              "1610928"
+            ]
+          }
+        },
+        {
+          "dataset": "clevr",
+          "question_id": "15769",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "B": [
+              0,
+              2
+            ],
+            "A": [
+              2
+            ]
+          }
+        },
+        {
+          "dataset": "gqa",
+          "question_id": "10727238",
+          "extra_image_calls": 2,
+          "matching_witness_sets": {
+            "A": [
+              "2127241",
+              "2127242"
+            ],
+            "B": [
+              "2127242"
+            ]
+          }
+        }
+      ],
+      "counts_by_dataset": {
+        "gqa": 5,
+        "clevr": 3
+      },
+      "extra_image_calls": 16,
+      "deterministic_screen_controls": {
+        "positive_planned": 27,
+        "positive_matched": 27,
+        "removed_required_box_trials": 48,
+        "removed_required_box_rejected": 48
+      }
+    },
+    "eagle_one_round_correct": 118,
+    "eagle_one_round_attributed_calls": 568,
+    "eagle_vs_shared_resolver_correctness_ci": [
+      -0.0234375,
+      0.0234375
+    ],
+    "m3_ace_correct_returned": 113,
+    "m3_ace_actual_calls": 520,
+    "conditional_review_replay": {
+      "originals": 128,
+      "conditional_review_calls": 37,
+      "peer_review_pairs_bypassed": 26,
+      "alternative_sufficient_pairs_bypassed": 15,
+      "audited_inadequate_pairs_bypassed": 3,
+      "attributed_visual_calls_delta": -15,
+      "native_correct_retrospectively": 118,
+      "final_answer_changed_relative_to_spatial": 0
+    }
+  }
+}

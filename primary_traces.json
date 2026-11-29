@@ -1,0 +1,9739 @@
+{
+  "completed_primary_calls_by_stage": {
+    "router": 1,
+    "initial": 256,
+    "gates": 384,
+    "neutral_review": 132,
+    "arbitration": 6
+  },
+  "source_sha256": {
+    "confirmation_v1/builder.py": "f92e4c88a67f4bf306c4d206d078253eda714f15a9c943b1b346e46e5c250466",
+    "confirmation_v1/jobs_router.jsonl": "ddb1a83d2785b2967db51a968b817e786e691338349b49b5ce68aac6bb4e08a2",
+    "confirmation_v1/jobs_initial.jsonl": "3b3e059bec9c06203fce755647dd372765e518deed2437ddd26eeeabb6216890",
+    "confirmation_v1/jobs_gates.jsonl": "8dfcd20b8877538f6c0aef093e7ad4d851308d9461abebe286ae7007880d7d12",
+    "confirmation_v1/jobs_neutral_review.jsonl": "467de54cfa3c8c919b5db902916ded415d15cdefa0c133bc0710a306003946ec",
+    "confirmation_v1/jobs_arbitration.jsonl": "09b5d69b86bc2e48d7679facc42aace8eabc86e6a39a604279609feb40723124",
+    "local_validation_v1/controlled_messages/jobs.jsonl": "69d9c8c1d40d36b88b90b72aadb2fc8f70eb34e0a12eb789d187e6a015de69c0",
+    "local_validation_v1/blind_audit/jobs.jsonl": "c75a102e07c1fbf4a09a6fbb021dcb6c056d9cad7a5ce484dd41a524eac3ec00",
+    "local_validation_v1/diagnostic_revision/jobs.jsonl": "a2a58d44087917c7888c00aeda0ca6efefe1e9a62cb3a28f0730460ee30295fc",
+    "confirmation_v1/ROUTER_PROMPT_TEMPLATE.txt": "bd6077945361e1aaf783092661fbf140f120ccc56f771ae5eb99f0ee8cf8b119",
+    "confirmation_v1/GROUNDED_PROMPT_TEMPLATE.txt": "1bb43203474843670a2fcf79f125c04a3af46b8172c01325160bc0b5cb39cd57",
+    "confirmation_v1/live/router/calls.jsonl": "ecc26b9c7dc6aef12120b2e1e12e3c57f2f46c060bb84b7d118c7ca2c1dd0f00",
+    "confirmation_v1/live/initial/calls.jsonl": "90bc0321165312c9279e9ef8aad8aefa268cf11aa13292e4b333f52f393c0800",
+    "confirmation_v1/live/gates/calls.jsonl": "0c5b447d515b3ad4077ffac683316011e8ee656e0f14cec072dad84f3c73259a",
+    "confirmation_v1/live/neutral_review/calls.jsonl": "ecff6a7b515690de9b37a1bf2652d79a6e727d38b087622b43b7c113b3fdbb69",
+    "confirmation_v1/live/arbitration/calls.jsonl": "9a2d860de63ceff5f741c2b35870211eb7091988154364921c9a48ae5c95c666",
+    "confirmation_pool_v1/evaluation_only.json": "a15bf7df98da39080ec3678ea2abb63d0cb797cd82d316eb618bc7d6aa609fa7",
+    "confirmation_v1/state_public_reports.jsonl": "a30b24922c3df4fab932be534687e8d449968de14251790a5c31d3100215e305",
+    "confirmation_pool_v1/blind_review_v1/screening_all.jsonl": "305ba48eb03e3c871048e5c37f3ff0e8de87462f58957e8a51f07ad0a5b4044c",
+    "confirmation_pool_v1/blind_review_v1/BLIND_LABELS_FINAL.jsonl": "7fbdc6a8b5dd32d0dd7d211c3b57032c6f960bbab0f0579e52ae85ac8e656665",
+    "local_validation_v1/assistant_source_review_20261129/RESULT.json": "c1565484ae3bf9175547daa048d5313b9159434f182e6fe2b44b856e323a34cd",
+    "local_validation_v1/device_controlled_qwen4_v1/RUNTIME.json": "e9fe9e7048ebbb4c2fd2e1fa575f50ffa14021f927d32dc35f3b2874137ee1ee",
+    "local_validation_v1/device_qwen4_bridge_v7/RUNTIME.json": "e9fe9e7048ebbb4c2fd2e1fa575f50ffa14021f927d32dc35f3b2874137ee1ee",
+    "confirmation_v1/focus_instructions.json": "6b78ff14cae053e2d0a305b744d953a8e56d1271c932458c579726da32eb5f4a",
+    "local_validation_v1/NEUTRAL_BLIND_RESULT.json": "285795267bd603787a688075a9319c3a35a193a6f63d93e811731c29e84993e5",
+    "local_validation_v1/DIAGNOSTIC_BLIND_RESULT.json": "0ea2d12390d856e02cde141a3bdf42d542d50c8154ad20de802dc7315343517c"
+  },
+  "case_traces": [
+    {
+      "dataset": "clevr",
+      "question_id": "102439",
+      "native_answer": "4",
+      "initial_answers": [
+        "4",
+        "4"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            224,
+            156,
+            271,
+            211
+          ],
+          [
+            120,
+            96,
+            190,
+            166
+          ],
+          [
+            292,
+            144,
+            381,
+            231
+          ],
+          [
+            314,
+            103,
+            347,
+            143
+          ],
+          [
+            346,
+            77,
+            445,
+            170
+          ]
+        ],
+        [
+          [
+            224,
+            157,
+            270,
+            212
+          ],
+          [
+            120,
+            96,
+            191,
+            167
+          ],
+          [
+            292,
+            145,
+            380,
+            232
+          ],
+          [
+            313,
+            103,
+            348,
+            145
+          ],
+          [
+            347,
+            77,
+            443,
+            171
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "103687",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            138,
+            100,
+            169,
+            139
+          ],
+          [
+            197,
+            97,
+            227,
+            127
+          ],
+          [
+            96,
+            130,
+            133,
+            173
+          ],
+          [
+            256,
+            78,
+            286,
+            112
+          ],
+          [
+            291,
+            84,
+            323,
+            120
+          ]
+        ],
+        [
+          [
+            95,
+            130,
+            133,
+            175
+          ],
+          [
+            137,
+            100,
+            170,
+            140
+          ],
+          [
+            198,
+            98,
+            226,
+            128
+          ],
+          [
+            257,
+            78,
+            285,
+            113
+          ],
+          [
+            293,
+            85,
+            323,
+            121
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "107753",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            76,
+            104,
+            148,
+            177
+          ],
+          [
+            198,
+            85,
+            288,
+            182
+          ],
+          [
+            228,
+            168,
+            326,
+            299
+          ],
+          [
+            296,
+            130,
+            374,
+            208
+          ]
+        ],
+        [
+          [
+            75,
+            104,
+            148,
+            177
+          ],
+          [
+            197,
+            83,
+            288,
+            182
+          ],
+          [
+            301,
+            74,
+            395,
+            160
+          ],
+          [
+            296,
+            131,
+            375,
+            208
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "108097",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            109,
+            100,
+            141,
+            132
+          ],
+          [
+            248,
+            42,
+            323,
+            115
+          ],
+          [
+            351,
+            147,
+            392,
+            197
+          ],
+          [
+            110,
+            128,
+            198,
+            237
+          ]
+        ],
+        [
+          [
+            110,
+            100,
+            142,
+            134
+          ],
+          [
+            111,
+            128,
+            197,
+            237
+          ],
+          [
+            249,
+            41,
+            324,
+            117
+          ],
+          [
+            351,
+            147,
+            393,
+            197
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "109053",
+      "native_answer": "2",
+      "initial_answers": [
+        "2",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            199,
+            111,
+            234,
+            152
+          ],
+          [
+            108,
+            128,
+            187,
+            209
+          ]
+        ],
+        [
+          [
+            199,
+            111,
+            233,
+            152
+          ],
+          [
+            108,
+            129,
+            187,
+            210
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "113372",
+      "native_answer": "3",
+      "initial_answers": [
+        "2",
+        "3"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            135,
+            143,
+            184,
+            196
+          ],
+          [
+            176,
+            174,
+            227,
+            230
+          ]
+        ],
+        [
+          [
+            119,
+            109,
+            164,
+            153
+          ],
+          [
+            134,
+            142,
+            184,
+            194
+          ],
+          [
+            178,
+            174,
+            226,
+            231
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "3",
+        "3"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "114201",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            149,
+            56,
+            229,
+            137
+          ],
+          [
+            248,
+            118,
+            285,
+            162
+          ],
+          [
+            287,
+            98,
+            330,
+            140
+          ],
+          [
+            382,
+            143,
+            423,
+            192
+          ],
+          [
+            227,
+            242,
+            275,
+            291
+          ]
+        ],
+        [
+          [
+            149,
+            56,
+            229,
+            137
+          ],
+          [
+            249,
+            118,
+            284,
+            163
+          ],
+          [
+            286,
+            98,
+            329,
+            141
+          ],
+          [
+            381,
+            143,
+            423,
+            193
+          ],
+          [
+            225,
+            241,
+            276,
+            291
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "115861",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            367,
+            123,
+            411,
+            168
+          ],
+          [
+            56,
+            104,
+            151,
+            201
+          ],
+          [
+            132,
+            149,
+            220,
+            236
+          ],
+          [
+            241,
+            38,
+            299,
+            108
+          ]
+        ],
+        [
+          [
+            367,
+            123,
+            410,
+            168
+          ],
+          [
+            242,
+            38,
+            299,
+            108
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "116641",
+      "native_answer": "3",
+      "initial_answers": [
+        "3",
+        "3"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            145,
+            102,
+            252,
+            204
+          ],
+          [
+            182,
+            148,
+            279,
+            272
+          ],
+          [
+            50,
+            93,
+            150,
+            198
+          ]
+        ],
+        [
+          [
+            146,
+            102,
+            252,
+            204
+          ],
+          [
+            182,
+            146,
+            278,
+            272
+          ],
+          [
+            50,
+            94,
+            151,
+            198
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "118509",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            222,
+            79,
+            289,
+            161
+          ],
+          [
+            316,
+            96,
+            357,
+            133
+          ]
+        ],
+        [
+          [
+            223,
+            79,
+            289,
+            161
+          ],
+          [
+            315,
+            97,
+            357,
+            135
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "118979",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            145,
+            123,
+            233,
+            234
+          ],
+          [
+            240,
+            78,
+            313,
+            169
+          ]
+        ],
+        [
+          [
+            146,
+            123,
+            232,
+            234
+          ],
+          [
+            241,
+            78,
+            312,
+            168
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "125689",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            290,
+            154,
+            376,
+            242
+          ],
+          [
+            252,
+            101,
+            324,
+            172
+          ]
+        ],
+        [
+          [
+            290,
+            154,
+            378,
+            242
+          ],
+          [
+            252,
+            102,
+            324,
+            172
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "127938",
+      "native_answer": "5",
+      "initial_answers": [
+        "5",
+        "5"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            184,
+            96,
+            224,
+            135
+          ],
+          [
+            86,
+            77,
+            170,
+            153
+          ],
+          [
+            58,
+            138,
+            104,
+            184
+          ],
+          [
+            210,
+            45,
+            265,
+            109
+          ],
+          [
+            359,
+            87,
+            435,
+            172
+          ],
+          [
+            349,
+            155,
+            388,
+            193
+          ]
+        ],
+        [
+          [
+            185,
+            96,
+            222,
+            135
+          ],
+          [
+            86,
+            77,
+            172,
+            157
+          ],
+          [
+            58,
+            139,
+            102,
+            185
+          ],
+          [
+            210,
+            44,
+            267,
+            112
+          ],
+          [
+            359,
+            87,
+            434,
+            172
+          ],
+          [
+            351,
+            155,
+            389,
+            193
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "5",
+        "5"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "129654",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            78,
+            72,
+            148,
+            153
+          ],
+          [
+            230,
+            115,
+            307,
+            217
+          ],
+          [
+            204,
+            42,
+            278,
+            115
+          ]
+        ],
+        [
+          [
+            78,
+            72,
+            147,
+            153
+          ],
+          [
+            230,
+            115,
+            308,
+            217
+          ],
+          [
+            204,
+            42,
+            278,
+            115
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "12969",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            90,
+            157,
+            133,
+            209
+          ],
+          [
+            148,
+            89,
+            178,
+            119
+          ]
+        ],
+        [
+          [
+            90,
+            158,
+            134,
+            210
+          ],
+          [
+            128,
+            141,
+            236,
+            267
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "133491",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            117,
+            66,
+            183,
+            132
+          ],
+          [
+            206,
+            130,
+            257,
+            185
+          ],
+          [
+            151,
+            123,
+            198,
+            172
+          ]
+        ],
+        [
+          [
+            118,
+            67,
+            182,
+            133
+          ],
+          [
+            81,
+            108,
+            120,
+            152
+          ],
+          [
+            151,
+            121,
+            198,
+            171
+          ],
+          [
+            207,
+            131,
+            256,
+            185
+          ],
+          [
+            239,
+            63,
+            275,
+            101
+          ],
+          [
+            316,
+            156,
+            356,
+            196
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "no"
+      ],
+      "arbitration_executed": true,
+      "arbitration_answer": "no"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "135857",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            347,
+            110,
+            429,
+            205
+          ],
+          [
+            159,
+            97,
+            239,
+            189
+          ],
+          [
+            77,
+            113,
+            124,
+            158
+          ]
+        ],
+        [
+          [
+            346,
+            110,
+            430,
+            207
+          ],
+          [
+            158,
+            97,
+            240,
+            189
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "138403",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            110,
+            147,
+            150,
+            186
+          ],
+          [
+            165,
+            175,
+            266,
+            278
+          ]
+        ],
+        [
+          [
+            110,
+            147,
+            150,
+            187
+          ],
+          [
+            166,
+            176,
+            266,
+            278
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "141430",
+      "native_answer": "2",
+      "initial_answers": [
+        "2",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            137,
+            90,
+            202,
+            155
+          ],
+          [
+            335,
+            99,
+            410,
+            190
+          ]
+        ],
+        [
+          [
+            138,
+            90,
+            202,
+            155
+          ],
+          [
+            333,
+            98,
+            410,
+            190
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "14156",
+      "native_answer": "3",
+      "initial_answers": [
+        "3",
+        "3"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            99,
+            143,
+            180,
+            223
+          ],
+          [
+            275,
+            79,
+            362,
+            169
+          ],
+          [
+            357,
+            145,
+            395,
+            181
+          ]
+        ],
+        [
+          [
+            99,
+            142,
+            180,
+            223
+          ],
+          [
+            274,
+            78,
+            363,
+            168
+          ],
+          [
+            356,
+            145,
+            395,
+            183
+          ],
+          [
+            253,
+            51,
+            307,
+            108
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "3",
+        "3"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "14516",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            234,
+            155,
+            273,
+            213
+          ],
+          [
+            85,
+            113,
+            122,
+            155
+          ]
+        ],
+        [
+          [
+            234,
+            155,
+            278,
+            214
+          ],
+          [
+            85,
+            112,
+            122,
+            156
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "14886",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            155,
+            116,
+            190,
+            151
+          ],
+          [
+            81,
+            135,
+            118,
+            171
+          ]
+        ],
+        [
+          [
+            155,
+            116,
+            191,
+            152
+          ],
+          [
+            81,
+            135,
+            119,
+            173
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "15769",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            118,
+            117,
+            151,
+            151
+          ],
+          [
+            286,
+            156,
+            371,
+            242
+          ]
+        ],
+        [
+          [
+            118,
+            117,
+            151,
+            150
+          ],
+          [
+            189,
+            57,
+            262,
+            133
+          ],
+          [
+            286,
+            156,
+            372,
+            243
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "16528",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            362,
+            152,
+            405,
+            203
+          ],
+          [
+            279,
+            66,
+            345,
+            145
+          ],
+          [
+            248,
+            143,
+            341,
+            266
+          ]
+        ],
+        [
+          [
+            362,
+            152,
+            406,
+            204
+          ],
+          [
+            279,
+            66,
+            344,
+            145
+          ],
+          [
+            249,
+            145,
+            343,
+            266
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "17348",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            76,
+            74,
+            142,
+            139
+          ],
+          [
+            39,
+            129,
+            76,
+            166
+          ]
+        ],
+        [
+          [
+            76,
+            75,
+            142,
+            139
+          ],
+          [
+            39,
+            130,
+            75,
+            165
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "17678",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            267,
+            94,
+            335,
+            161
+          ],
+          [
+            239,
+            216,
+            287,
+            281
+          ]
+        ],
+        [
+          [
+            267,
+            94,
+            335,
+            162
+          ],
+          [
+            36,
+            97,
+            120,
+            191
+          ],
+          [
+            136,
+            114,
+            242,
+            225
+          ],
+          [
+            239,
+            216,
+            288,
+            282
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "19315",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            234,
+            126,
+            270,
+            171
+          ],
+          [
+            138,
+            173,
+            183,
+            229
+          ]
+        ],
+        [
+          [
+            234,
+            127,
+            270,
+            172
+          ],
+          [
+            138,
+            173,
+            182,
+            229
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "23696",
+      "native_answer": "2",
+      "initial_answers": [
+        "2",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            179,
+            128,
+            263,
+            236
+          ],
+          [
+            175,
+            71,
+            240,
+            163
+          ],
+          [
+            113,
+            68,
+            174,
+            128
+          ]
+        ],
+        [
+          [
+            179,
+            127,
+            263,
+            237
+          ],
+          [
+            175,
+            71,
+            241,
+            151
+          ],
+          [
+            113,
+            68,
+            175,
+            130
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "26960",
+      "native_answer": "3",
+      "initial_answers": [
+        "3",
+        "3"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            128,
+            149,
+            178,
+            202
+          ],
+          [
+            258,
+            115,
+            297,
+            159
+          ],
+          [
+            219,
+            56,
+            278,
+            130
+          ]
+        ],
+        [
+          [
+            127,
+            148,
+            180,
+            203
+          ],
+          [
+            257,
+            114,
+            298,
+            158
+          ],
+          [
+            218,
+            56,
+            277,
+            130
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "34731",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            178,
+            129,
+            212,
+            164
+          ],
+          [
+            172,
+            192,
+            268,
+            290
+          ]
+        ],
+        [
+          [
+            178,
+            128,
+            212,
+            164
+          ],
+          [
+            294,
+            172,
+            334,
+            212
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "40598",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            351,
+            161,
+            412,
+            221
+          ],
+          [
+            98,
+            136,
+            199,
+            259
+          ],
+          [
+            290,
+            69,
+            355,
+            135
+          ],
+          [
+            254,
+            113,
+            289,
+            149
+          ],
+          [
+            115,
+            128,
+            149,
+            146
+          ]
+        ],
+        [
+          [
+            351,
+            161,
+            412,
+            222
+          ],
+          [
+            254,
+            112,
+            289,
+            148
+          ],
+          [
+            114,
+            127,
+            149,
+            144
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "43629",
+      "native_answer": "2",
+      "initial_answers": [
+        "1",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            151,
+            137,
+            239,
+            248
+          ],
+          [
+            282,
+            94,
+            310,
+            123
+          ]
+        ],
+        [
+          [
+            153,
+            138,
+            240,
+            249
+          ],
+          [
+            281,
+            94,
+            312,
+            125
+          ],
+          [
+            258,
+            113,
+            303,
+            158
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "2",
+        "2"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "43859",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            178,
+            66,
+            266,
+            143
+          ],
+          [
+            193,
+            135,
+            287,
+            254
+          ]
+        ],
+        [
+          [
+            179,
+            66,
+            264,
+            146
+          ],
+          [
+            194,
+            135,
+            286,
+            255
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "44839",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            236,
+            97,
+            269,
+            137
+          ]
+        ],
+        [
+          [
+            236,
+            97,
+            270,
+            137
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "46744",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            292,
+            49,
+            357,
+            133
+          ],
+          [
+            337,
+            114,
+            373,
+            161
+          ]
+        ],
+        [
+          [
+            291,
+            49,
+            357,
+            125
+          ],
+          [
+            334,
+            114,
+            373,
+            161
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "47595",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            152,
+            107,
+            227,
+            186
+          ],
+          [
+            318,
+            90,
+            351,
+            130
+          ]
+        ],
+        [
+          [
+            318,
+            90,
+            350,
+            132
+          ],
+          [
+            287,
+            103,
+            320,
+            131
+          ],
+          [
+            127,
+            199,
+            174,
+            246
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "47662",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            271,
+            94,
+            348,
+            189
+          ],
+          [
+            162,
+            82,
+            226,
+            149
+          ],
+          [
+            361,
+            160,
+            403,
+            202
+          ]
+        ],
+        [
+          [
+            270,
+            94,
+            346,
+            189
+          ],
+          [
+            250,
+            49,
+            309,
+            113
+          ],
+          [
+            244,
+            101,
+            276,
+            143
+          ],
+          [
+            91,
+            136,
+            132,
+            184
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "49659",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            290,
+            101,
+            327,
+            142
+          ],
+          [
+            327,
+            91,
+            407,
+            185
+          ],
+          [
+            110,
+            170,
+            156,
+            227
+          ],
+          [
+            199,
+            199,
+            247,
+            263
+          ]
+        ],
+        [
+          [
+            199,
+            198,
+            247,
+            263
+          ],
+          [
+            109,
+            170,
+            156,
+            227
+          ],
+          [
+            239,
+            91,
+            271,
+            129
+          ],
+          [
+            290,
+            101,
+            326,
+            142
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "51758",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            127,
+            145,
+            173,
+            199
+          ],
+          [
+            287,
+            142,
+            325,
+            180
+          ]
+        ],
+        [
+          [
+            128,
+            144,
+            177,
+            200
+          ],
+          [
+            285,
+            141,
+            326,
+            181
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "55435",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            48,
+            128,
+            85,
+            165
+          ],
+          [
+            290,
+            99,
+            324,
+            139
+          ],
+          [
+            266,
+            158,
+            360,
+            252
+          ]
+        ],
+        [
+          [
+            49,
+            129,
+            86,
+            166
+          ],
+          [
+            290,
+            99,
+            325,
+            140
+          ],
+          [
+            266,
+            158,
+            360,
+            252
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "58208",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            205,
+            82,
+            269,
+            145
+          ],
+          [
+            160,
+            103,
+            193,
+            136
+          ],
+          [
+            79,
+            91,
+            148,
+            156
+          ],
+          [
+            145,
+            199,
+            203,
+            253
+          ]
+        ],
+        [
+          [
+            206,
+            82,
+            270,
+            146
+          ],
+          [
+            161,
+            103,
+            193,
+            136
+          ],
+          [
+            80,
+            91,
+            148,
+            158
+          ],
+          [
+            145,
+            190,
+            204,
+            254
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "60358",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            384,
+            122,
+            425,
+            169
+          ],
+          [
+            247,
+            214,
+            292,
+            263
+          ]
+        ],
+        [
+          [
+            385,
+            122,
+            425,
+            169
+          ],
+          [
+            246,
+            214,
+            291,
+            262
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "61244",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            126,
+            90,
+            217,
+            188
+          ],
+          [
+            217,
+            80,
+            280,
+            142
+          ]
+        ],
+        [
+          [
+            31,
+            117,
+            76,
+            160
+          ],
+          [
+            218,
+            80,
+            280,
+            144
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "63770",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            122,
+            109,
+            200,
+            190
+          ],
+          [
+            203,
+            50,
+            263,
+            111
+          ]
+        ],
+        [
+          [
+            121,
+            109,
+            200,
+            188
+          ],
+          [
+            204,
+            51,
+            263,
+            113
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "64642",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            299,
+            71,
+            370,
+            153
+          ],
+          [
+            84,
+            113,
+            163,
+            190
+          ],
+          [
+            247,
+            128,
+            291,
+            175
+          ]
+        ],
+        [
+          [
+            300,
+            71,
+            369,
+            154
+          ],
+          [
+            85,
+            114,
+            162,
+            189
+          ],
+          [
+            248,
+            128,
+            288,
+            175
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "68459",
+      "native_answer": "2",
+      "initial_answers": [
+        "2",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            231,
+            106,
+            310,
+            208
+          ],
+          [
+            327,
+            196,
+            370,
+            240
+          ],
+          [
+            243,
+            48,
+            326,
+            126
+          ],
+          [
+            102,
+            95,
+            147,
+            139
+          ]
+        ],
+        [
+          [
+            232,
+            106,
+            310,
+            209
+          ],
+          [
+            243,
+            49,
+            326,
+            125
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "2",
+        "2"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "69438",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            139,
+            158,
+            195,
+            217
+          ],
+          [
+            369,
+            101,
+            457,
+            199
+          ]
+        ],
+        [
+          [
+            139,
+            158,
+            195,
+            217
+          ],
+          [
+            369,
+            101,
+            458,
+            200
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "69993",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            138,
+            118,
+            176,
+            164
+          ],
+          [
+            315,
+            151,
+            356,
+            192
+          ]
+        ],
+        [
+          [
+            138,
+            118,
+            177,
+            164
+          ],
+          [
+            316,
+            152,
+            355,
+            192
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "72620",
+      "native_answer": "2",
+      "initial_answers": [
+        "1",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            32,
+            79,
+            115,
+            171
+          ],
+          [
+            274,
+            51,
+            358,
+            134
+          ]
+        ],
+        [
+          [
+            248,
+            72,
+            278,
+            110
+          ],
+          [
+            274,
+            51,
+            356,
+            134
+          ],
+          [
+            33,
+            79,
+            115,
+            172
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "2",
+        "2"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "73842",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            241,
+            54,
+            321,
+            132
+          ],
+          [
+            217,
+            37,
+            290,
+            105
+          ],
+          [
+            191,
+            240,
+            252,
+            315
+          ]
+        ],
+        [
+          [
+            242,
+            53,
+            321,
+            133
+          ],
+          [
+            216,
+            36,
+            288,
+            105
+          ],
+          [
+            191,
+            240,
+            251,
+            313
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "74910",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            290,
+            63,
+            351,
+            127
+          ],
+          [
+            120,
+            172,
+            180,
+            237
+          ]
+        ],
+        [
+          [
+            119,
+            172,
+            180,
+            237
+          ],
+          [
+            291,
+            64,
+            352,
+            127
+          ],
+          [
+            238,
+            79,
+            335,
+            177
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "7555",
+      "native_answer": "4",
+      "initial_answers": [
+        "4",
+        "5"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            368,
+            103,
+            469,
+            200
+          ],
+          [
+            298,
+            64,
+            362,
+            139
+          ],
+          [
+            200,
+            82,
+            237,
+            120
+          ],
+          [
+            282,
+            134,
+            400,
+            256
+          ],
+          [
+            157,
+            210,
+            203,
+            255
+          ]
+        ],
+        [
+          [
+            366,
+            103,
+            468,
+            201
+          ],
+          [
+            152,
+            105,
+            196,
+            150
+          ],
+          [
+            200,
+            82,
+            237,
+            121
+          ],
+          [
+            298,
+            64,
+            363,
+            145
+          ],
+          [
+            283,
+            132,
+            400,
+            257
+          ],
+          [
+            157,
+            209,
+            203,
+            256
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "5",
+        "4"
+      ],
+      "arbitration_executed": true,
+      "arbitration_answer": "4"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "79663",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            183,
+            82,
+            223,
+            123
+          ],
+          [
+            110,
+            167,
+            156,
+            221
+          ],
+          [
+            264,
+            74,
+            293,
+            110
+          ]
+        ],
+        [
+          [
+            103,
+            135,
+            142,
+            184
+          ],
+          [
+            110,
+            166,
+            156,
+            222
+          ],
+          [
+            262,
+            75,
+            293,
+            111
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "uncertain",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "yes"
+      ],
+      "arbitration_executed": true,
+      "arbitration_answer": "yes"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "79818",
+      "native_answer": "2",
+      "initial_answers": [
+        "2",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            207,
+            101,
+            241,
+            143
+          ],
+          [
+            245,
+            49,
+            304,
+            122
+          ],
+          [
+            315,
+            98,
+            396,
+            192
+          ]
+        ],
+        [
+          [
+            207,
+            102,
+            239,
+            143
+          ],
+          [
+            245,
+            49,
+            304,
+            122
+          ],
+          [
+            316,
+            98,
+            396,
+            193
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "80650",
+      "native_answer": "2",
+      "initial_answers": [
+        "2",
+        "2"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            182,
+            76,
+            211,
+            111
+          ],
+          [
+            294,
+            129,
+            330,
+            164
+          ]
+        ],
+        [
+          [
+            182,
+            76,
+            211,
+            112
+          ],
+          [
+            287,
+            59,
+            350,
+            136
+          ],
+          [
+            294,
+            130,
+            330,
+            166
+          ],
+          [
+            122,
+            164,
+            162,
+            204
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "2",
+        "2"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "86011",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            107,
+            120,
+            188,
+            199
+          ],
+          [
+            74,
+            100,
+            118,
+            146
+          ],
+          [
+            149,
+            57,
+            233,
+            144
+          ],
+          [
+            218,
+            66,
+            248,
+            102
+          ],
+          [
+            324,
+            76,
+            401,
+            166
+          ]
+        ],
+        [
+          [
+            107,
+            120,
+            188,
+            200
+          ],
+          [
+            149,
+            57,
+            233,
+            146
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "86934",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            372,
+            115,
+            453,
+            191
+          ],
+          [
+            32,
+            84,
+            115,
+            172
+          ]
+        ],
+        [
+          [
+            372,
+            115,
+            452,
+            192
+          ],
+          [
+            32,
+            83,
+            113,
+            175
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "89298",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            79,
+            124,
+            160,
+            202
+          ],
+          [
+            242,
+            96,
+            273,
+            129
+          ]
+        ],
+        [
+          [
+            79,
+            125,
+            159,
+            205
+          ],
+          [
+            241,
+            96,
+            274,
+            130
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "8945",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            63,
+            130,
+            145,
+            211
+          ],
+          [
+            326,
+            117,
+            402,
+            192
+          ],
+          [
+            244,
+            136,
+            282,
+            184
+          ]
+        ],
+        [
+          [
+            64,
+            132,
+            145,
+            211
+          ],
+          [
+            326,
+            117,
+            403,
+            192
+          ],
+          [
+            245,
+            136,
+            281,
+            184
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "92072",
+      "native_answer": "6",
+      "initial_answers": [
+        "2",
+        "6"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            85,
+            108,
+            123,
+            145
+          ],
+          [
+            163,
+            83,
+            200,
+            122
+          ],
+          [
+            299,
+            96,
+            331,
+            134
+          ]
+        ],
+        [
+          [
+            85,
+            108,
+            122,
+            149
+          ],
+          [
+            81,
+            135,
+            133,
+            185
+          ],
+          [
+            132,
+            123,
+            167,
+            159
+          ],
+          [
+            163,
+            83,
+            199,
+            122
+          ],
+          [
+            300,
+            95,
+            333,
+            135
+          ],
+          [
+            343,
+            158,
+            382,
+            197
+          ],
+          [
+            147,
+            214,
+            191,
+            259
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "6",
+        "6"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "94731",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            59,
+            145,
+            104,
+            196
+          ],
+          [
+            108,
+            72,
+            194,
+            151
+          ],
+          [
+            125,
+            111,
+            232,
+            225
+          ],
+          [
+            280,
+            95,
+            357,
+            189
+          ]
+        ],
+        [
+          [
+            60,
+            145,
+            104,
+            196
+          ],
+          [
+            108,
+            71,
+            193,
+            151
+          ],
+          [
+            126,
+            111,
+            233,
+            226
+          ],
+          [
+            279,
+            96,
+            357,
+            191
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "95871",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            231,
+            68,
+            260,
+            103
+          ],
+          [
+            189,
+            102,
+            224,
+            144
+          ],
+          [
+            18,
+            86,
+            104,
+            178
+          ],
+          [
+            123,
+            175,
+            179,
+            238
+          ]
+        ],
+        [
+          [
+            123,
+            175,
+            181,
+            239
+          ],
+          [
+            18,
+            86,
+            105,
+            180
+          ],
+          [
+            189,
+            102,
+            224,
+            145
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "no"
+      ],
+      "arbitration_executed": true,
+      "arbitration_answer": "no"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "95951",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            138,
+            68,
+            197,
+            125
+          ],
+          [
+            128,
+            122,
+            204,
+            198
+          ]
+        ],
+        [
+          [
+            137,
+            68,
+            198,
+            127
+          ],
+          [
+            129,
+            122,
+            203,
+            196
+          ],
+          [
+            203,
+            74,
+            240,
+            112
+          ],
+          [
+            230,
+            103,
+            262,
+            136
+          ],
+          [
+            315,
+            77,
+            388,
+            161
+          ],
+          [
+            356,
+            103,
+            455,
+            209
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "97677",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            187,
+            54,
+            246,
+            125
+          ],
+          [
+            88,
+            82,
+            162,
+            167
+          ]
+        ],
+        [
+          [
+            188,
+            55,
+            245,
+            125
+          ],
+          [
+            89,
+            83,
+            161,
+            168
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "00599360",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            214,
+            200,
+            304,
+            437
+          ]
+        ],
+        [
+          [
+            79,
+            151,
+            121,
+            275
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01178905",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            356,
+            222,
+            414,
+            258
+          ]
+        ],
+        [
+          [
+            226,
+            173,
+            290,
+            212
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "uncertain",
+            "uncertain"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01389621",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            217,
+            135,
+            306,
+            303
+          ]
+        ],
+        [
+          [
+            308,
+            90,
+            402,
+            269
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01442000",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            177,
+            117,
+            207,
+            150
+          ]
+        ],
+        [
+          [
+            277,
+            77,
+            298,
+            103
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01521313",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            150,
+            230,
+            173,
+            266
+          ],
+          [
+            0,
+            0,
+            499,
+            374
+          ]
+        ],
+        [
+          [
+            148,
+            203,
+            313,
+            269
+          ],
+          [
+            0,
+            0,
+            500,
+            375
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01849870",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            162,
+            15,
+            470,
+            195
+          ],
+          [
+            112,
+            72,
+            174,
+            148
+          ]
+        ],
+        [
+          [
+            165,
+            12,
+            350,
+            168
+          ],
+          [
+            61,
+            148,
+            108,
+            186
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01888596",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            131,
+            802,
+            576,
+            1008
+          ],
+          [
+            123,
+            741,
+            224,
+            829
+          ]
+        ],
+        [
+          [
+            132,
+            804,
+            581,
+            1003
+          ],
+          [
+            89,
+            738,
+            223,
+            832
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "03224688",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            309,
+            44,
+            400,
+            308
+          ]
+        ],
+        [
+          [
+            310,
+            60,
+            400,
+            315
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "0347856",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            185,
+            129,
+            257,
+            190
+          ],
+          [
+            13,
+            82,
+            125,
+            144
+          ]
+        ],
+        [
+          [
+            184,
+            132,
+            245,
+            190
+          ],
+          [
+            298,
+            208,
+            390,
+            270
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "03768744",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            173,
+            116,
+            499,
+            172
+          ]
+        ],
+        [
+          [
+            167,
+            117,
+            499,
+            172
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "03810322",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            5,
+            145,
+            98,
+            367
+          ]
+        ],
+        [
+          [
+            3,
+            145,
+            95,
+            365
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "0479810",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            210,
+            171,
+            278,
+            320
+          ]
+        ],
+        [
+          [
+            207,
+            170,
+            275,
+            326
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05336700",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            262,
+            138,
+            426,
+            199
+          ]
+        ],
+        [
+          [
+            262,
+            137,
+            425,
+            199
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05678367",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            8,
+            119,
+            209,
+            291
+          ]
+        ],
+        [
+          [
+            18,
+            165,
+            66,
+            211
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "06204585",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            179,
+            85,
+            210,
+            122
+          ]
+        ],
+        [
+          [
+            180,
+            85,
+            209,
+            122
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "06221228",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            28,
+            105,
+            94,
+            199
+          ],
+          [
+            223,
+            22,
+            316,
+            246
+          ],
+          [
+            0,
+            74,
+            453,
+            373
+          ]
+        ],
+        [
+          [
+            25,
+            106,
+            66,
+            201
+          ],
+          [
+            3,
+            72,
+            458,
+            373
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "06840932",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            290,
+            72,
+            458,
+            235
+          ],
+          [
+            283,
+            4,
+            494,
+            65
+          ],
+          [
+            43,
+            5,
+            138,
+            305
+          ]
+        ],
+        [
+          [
+            290,
+            72,
+            480,
+            243
+          ],
+          [
+            426,
+            5,
+            495,
+            63
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "0727654",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            0,
+            286,
+            333,
+            403
+          ]
+        ],
+        [
+          [
+            0,
+            286,
+            333,
+            403
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "07559636",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            81,
+            52,
+            413,
+            268
+          ],
+          [
+            0,
+            55,
+            220,
+            98
+          ]
+        ],
+        [
+          [
+            77,
+            33,
+            412,
+            275
+          ],
+          [
+            0,
+            53,
+            219,
+            90
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "0770833",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            231,
+            252,
+            270,
+            313
+          ]
+        ],
+        [
+          [
+            232,
+            252,
+            271,
+            315
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "0820046",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            57,
+            98,
+            459,
+            241
+          ],
+          [
+            202,
+            263,
+            364,
+            314
+          ]
+        ],
+        [
+          [
+            57,
+            130,
+            457,
+            242
+          ],
+          [
+            201,
+            265,
+            364,
+            312
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "08446728",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            126,
+            17,
+            414,
+            331
+          ],
+          [
+            0,
+            137,
+            499,
+            178
+          ]
+        ],
+        [
+          [
+            240,
+            16,
+            427,
+            331
+          ],
+          [
+            56,
+            114,
+            159,
+            180
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "08590962",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            239,
+            294,
+            302,
+            329
+          ]
+        ],
+        [
+          [
+            242,
+            297,
+            303,
+            327
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "09719835",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            186,
+            308,
+            361,
+            350
+          ],
+          [
+            18,
+            247,
+            475,
+            389
+          ]
+        ],
+        [
+          [
+            228,
+            309,
+            297,
+            346
+          ],
+          [
+            299,
+            310,
+            365,
+            347
+          ],
+          [
+            13,
+            268,
+            471,
+            389
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "09786151",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            127,
+            94,
+            380,
+            282
+          ]
+        ],
+        [
+          [
+            128,
+            101,
+            379,
+            282
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "101022461",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            275,
+            26,
+            444,
+            141
+          ]
+        ],
+        []
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "101040509",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            233,
+            108,
+            295,
+            242
+          ]
+        ],
+        []
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1013419",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            366,
+            83,
+            401,
+            183
+          ]
+        ],
+        [
+          [
+            365,
+            84,
+            404,
+            183
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10353526",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            0,
+            165,
+            173,
+            210
+          ]
+        ],
+        [
+          [
+            0,
+            183,
+            54,
+            214
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10727238",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            178,
+            108,
+            273,
+            187
+          ],
+          [
+            233,
+            110,
+            392,
+            230
+          ]
+        ],
+        [
+          [
+            226,
+            109,
+            377,
+            226
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10741446",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [],
+        []
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10824393",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            172,
+            10,
+            190,
+            77
+          ]
+        ],
+        [
+          [
+            171,
+            10,
+            190,
+            79
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "111016308",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            133,
+            242,
+            334,
+            289
+          ]
+        ],
+        [
+          [
+            134,
+            17,
+            334,
+            291
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11168307",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            174,
+            247,
+            351,
+            374
+          ],
+          [
+            333,
+            163,
+            477,
+            305
+          ]
+        ],
+        [
+          [
+            171,
+            247,
+            349,
+            375
+          ],
+          [
+            333,
+            164,
+            479,
+            306
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11385980",
+      "native_answer": "yes",
+      "initial_answers": [
+        "no",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            274,
+            30,
+            500,
+            332
+          ]
+        ],
+        [
+          [
+            273,
+            1,
+            500,
+            333
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11610182",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            773,
+            58,
+            846,
+            186
+          ]
+        ],
+        [
+          [
+            921,
+            47,
+            1023,
+            177
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11981255",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            748,
+            183,
+            799,
+            460
+          ],
+          [
+            44,
+            221,
+            79,
+            269
+          ]
+        ],
+        [
+          [
+            660,
+            239,
+            685,
+            423
+          ],
+          [
+            40,
+            1,
+            68,
+            143
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "121132",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            0,
+            132,
+            190,
+            264
+          ]
+        ],
+        [
+          [
+            177,
+            89,
+            281,
+            124
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "uncertain",
+            "uncertain",
+            "uncertain"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "12334998",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            170,
+            211,
+            299,
+            323
+          ],
+          [
+            199,
+            223,
+            254,
+            344
+          ],
+          [
+            298,
+            203,
+            360,
+            321
+          ]
+        ],
+        [
+          [
+            179,
+            226,
+            261,
+            356
+          ],
+          [
+            167,
+            191,
+            296,
+            294
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1370068",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            355,
+            233,
+            496,
+            374
+          ]
+        ],
+        [
+          [
+            361,
+            237,
+            497,
+            374
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "13727349",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            235,
+            208,
+            292,
+            228
+          ]
+        ],
+        [
+          [
+            295,
+            210,
+            370,
+            236
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "13947142",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            2,
+            69,
+            499,
+            211
+          ],
+          [
+            336,
+            111,
+            397,
+            189
+          ]
+        ],
+        [
+          [
+            39,
+            68,
+            487,
+            211
+          ],
+          [
+            341,
+            109,
+            397,
+            185
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "14731345",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            0,
+            233,
+            498,
+            374
+          ]
+        ],
+        [
+          [
+            193,
+            73,
+            447,
+            119
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "yes"
+      ],
+      "arbitration_executed": true,
+      "arbitration_answer": "no"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "14863257",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            177,
+            109,
+            322,
+            252
+          ]
+        ],
+        [
+          [
+            231,
+            209,
+            272,
+            248
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "insufficient"
+          ],
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "14986324",
+      "native_answer": "no",
+      "initial_answers": [
+        "no",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            281,
+            210,
+            500,
+            332
+          ]
+        ],
+        [
+          [
+            279,
+            195,
+            500,
+            333
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "yes"
+      ],
+      "arbitration_executed": true,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "151014733",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            36,
+            174,
+            116,
+            234
+          ]
+        ],
+        [
+          [
+            37,
+            173,
+            118,
+            235
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "151054633",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            131,
+            226,
+            145,
+            246
+          ]
+        ],
+        [
+          [
+            138,
+            230,
+            155,
+            251
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1527244",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            102,
+            2,
+            322,
+            301
+          ]
+        ],
+        [
+          [
+            12,
+            0,
+            327,
+            302
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16483236",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "no"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            13,
+            236,
+            356,
+            456
+          ]
+        ],
+        [
+          [
+            17,
+            235,
+            357,
+            459
+          ]
+        ]
+      ],
+      "claim_aligned": false,
+      "generic": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "incompatible",
+        "report_assessments": [
+          [
+            "reject",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "no",
+        "no"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16936929",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            108,
+            130,
+            449,
+            338
+          ]
+        ],
+        [
+          [
+            104,
+            131,
+            443,
+            334
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16960614",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            240,
+            266,
+            283,
+            332
+          ]
+        ],
+        [
+          [
+            240,
+            270,
+            352,
+            325
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "17349061",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            316,
+            270,
+            475,
+            342
+          ],
+          [
+            343,
+            313,
+            498,
+            374
+          ]
+        ],
+        [
+          [
+            318,
+            273,
+            399,
+            320
+          ],
+          [
+            386,
+            284,
+            477,
+            342
+          ],
+          [
+            292,
+            263,
+            409,
+            336
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "17429936",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            42,
+            180,
+            185,
+            384
+          ]
+        ],
+        [
+          [
+            0,
+            169,
+            141,
+            383
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "17836483",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            170,
+            159,
+            205,
+            225
+          ],
+          [
+            325,
+            157,
+            361,
+            230
+          ]
+        ],
+        [
+          [
+            170,
+            161,
+            203,
+            207
+          ],
+          [
+            325,
+            161,
+            360,
+            234
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "181008118",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            117,
+            322,
+            435,
+            491
+          ]
+        ],
+        [
+          [
+            114,
+            316,
+            434,
+            491
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "18561292",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            104,
+            315,
+            166,
+            474
+          ]
+        ],
+        [
+          [
+            103,
+            316,
+            161,
+            480
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "18724594",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            245,
+            350,
+            450,
+            477
+          ]
+        ],
+        [
+          [
+            268,
+            28,
+            356,
+            173
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "invalid",
+            "insufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": [
+        "yes",
+        "yes"
+      ],
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "18937670",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            55,
+            82,
+            310,
+            231
+          ],
+          [
+            0,
+            8,
+            499,
+            374
+          ]
+        ],
+        [
+          [
+            57,
+            86,
+            308,
+            232
+          ],
+          [
+            0,
+            10,
+            500,
+            375
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19115689",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            249,
+            298,
+            296,
+            398
+          ]
+        ],
+        [
+          [
+            250,
+            325,
+            297,
+            400
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1915502",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            0,
+            239,
+            276,
+            374
+          ]
+        ],
+        [
+          [
+            0,
+            245,
+            274,
+            374
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1946669",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            69,
+            376,
+            144,
+            492
+          ]
+        ],
+        [
+          [
+            39,
+            423,
+            139,
+            498
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19557306",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            97,
+            162,
+            137,
+            188
+          ]
+        ],
+        [
+          [
+            96,
+            162,
+            135,
+            188
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19860551",
+      "native_answer": "no",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            96,
+            27,
+            121,
+            51
+          ]
+        ],
+        [
+          [
+            99,
+            30,
+            123,
+            52
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19960659",
+      "native_answer": "yes",
+      "initial_answers": [
+        "yes",
+        "yes"
+      ],
+      "initial_box_sets": [
+        [
+          [
+            180,
+            174,
+            231,
+            209
+          ]
+        ],
+        [
+          [
+            179,
+            176,
+            232,
+            211
+          ]
+        ]
+      ],
+      "claim_aligned": true,
+      "generic": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "task_aware": {
+        "claims_compatible": "compatible",
+        "report_assessments": [
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ],
+          [
+            "accept",
+            "valid",
+            "sufficient"
+          ]
+        ]
+      },
+      "peer_answers": null,
+      "arbitration_executed": false,
+      "arbitration_answer": null
+    }
+  ]
+}
