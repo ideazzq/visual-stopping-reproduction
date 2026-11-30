@@ -13,6 +13,8 @@ POLICIES = ('answer_agreement', 'claim_compatibility', 'eagle_spatial_claim',
             'generic_image_review', 'task_sufficiency')
 CONDITIONS = ('same', 'alternative', 'omitted_witness')
 CHECKS = ('only_claim', 'geometry_and_claim', 'image_audit', 'qwen_image_audit')
+SOURCE_ANNOTATION_AUDIT = 'local_validation_v1/source_annotation_audit/RESULT.json'
+SOURCE_ANNOTATION_AUDIT_SHA256 = 'c1565484ae3bf9175547daa048d5313b9159434f182e6fe2b44b856e323a34cd'
 
 
 def read_json(path):
@@ -68,7 +70,13 @@ def extract_records(root):
         blind[name.lower()] = review['billing']['valid']
     joined = read_source('local_validation_v1/MECHANISM_JOIN.json')['coverage']
     concordance = read_source('local_validation_v1/reviewer_concordance_20261129/RESULT.json')
-    source_check = read_source('local_validation_v1/assistant_source_review_20261129/RESULT.json')
+    source_audit = SOURCE_ANNOTATION_AUDIT
+    if not (root / source_audit).is_file():
+        # Recover the original path from the frozen provenance in older archives.
+        provenance = read_json(Path(__file__).with_name('records.json'))['archive_sha256']
+        source_audit = next(path for path, digest in provenance.items()
+                            if digest == SOURCE_ANNOTATION_AUDIT_SHA256)
+    source_check = read_source(source_audit)
     source_cases = [
         {
             'dataset': row['dataset'], 'question_id': row['question_id'],
