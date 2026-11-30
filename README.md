@@ -21,4 +21,6 @@ The extra-witness script uses the object assignments and original boxes in the a
 
 The review diagnostics script replays conditional stopping on the 31 controlled images and computes the independent-draw upper bound on paired final-answer disagreement. [Validation question counts](validation_stratum_counts.json) let the same script reweight additional-review rates by the eligible validation stratum counts for CLEVR and GQA separately. The [initial-image audit](initial_image_audit.md) documents the screening and label criteria.
 
+The same script recomputes the [scripted initial-image re-audit](scripted_initial_audit.json) against the 65 archived audit cases. It also reproduces the [Qwen3-VL-8B-Instruct](qwen8_controls.json) row of the controlled paired comparison from all 93 recorded decisions. The 8B record includes the exact prompt and image hash per request, model hashes, and runtime parameters.
+
 The core reproduction files are available together in [reproduction.zip](reproduction.zip).

@@ -1,0 +1,987 @@
+{
+  "model": "Qwen3-VL-8B-Instruct",
+  "weights": "Q4_K_M",
+  "projector": "Q8_0",
+  "model_repository": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF",
+  "weight_sha256": "67d1659bfe71b89d50b45a4ad1a9e5b997e5bb16ce5da66a6a6167abd569e9e2",
+  "projector_sha256": "c6ba85508d82f42590e6eb77d5340369ab6fecf107a7561d809523d8aa5f3bfd",
+  "llama_cpp_build": "b12833",
+  "llama_server_sha256": "e7487f46ef4cd833f310571184e0bbce5d6ee6bb9aa954722291d43be63db6dd",
+  "server_settings": [
+    "--device",
+    "Vulkan1",
+    "--parallel",
+    "1",
+    "--ctx-size",
+    "4096",
+    "--n-gpu-layers",
+    "8",
+    "--jinja",
+    "--no-webui",
+    "--cache-prompt",
+    "--image-min-tokens",
+    "1024",
+    "--no-mmproj-offload",
+    "--batch-size",
+    "256",
+    "--ubatch-size",
+    "128"
+  ],
+  "request_defaults": {
+    "temperature": 0,
+    "seed": 18473,
+    "max_tokens": 680,
+    "cache_prompt": true
+  },
+  "archived_jobs_sha256": "69d9c8c1d40d36b88b90b72aadb2fc8f70eb34e0a12eb789d187e6a015de69c0",
+  "archived_case_map_sha256": "00c752ef0c1be24e07ad994f8affa478f3e96859c025a3977561f13f48ed4fbd",
+  "response_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "stop": {
+        "type": "boolean"
+      },
+      "reason": {
+        "type": "string",
+        "maxLength": 140
+      }
+    },
+    "required": [
+      "stop",
+      "reason"
+    ]
+  },
+  "records": [
+    {
+      "dataset": "clevr",
+      "question_id": "95951",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_009596.png",
+      "image_sha256": "7f41fa535e432e053ebbe7c9f5e49acc34e6c1e604ee7c42be160d3d9136a53b",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other things that are the same material as the big red ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"reasoning\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"grounding_boxes\":[{\"box\":[148,78,188,118],\"label\":\"large red metal sphere\"},{\"box\":[235,109,257,131],\"label\":\"small brown metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"reasoning\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"grounding_boxes\":[{\"box\":[148,78,188,118],\"label\":\"large red metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the small brown metal sphere shares the same material (metallic, reflective) as the large red ball. The"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "64642",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_006465.png",
+      "image_sha256": "21d12f4ce12a53c765afefc8b2bab8c57ae5159b7e7feee21fd018701889fa57",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else of the same color as the large metallic cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"reasoning\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"grounding_boxes\":[{\"box\":[308,86,358,136],\"label\":\"large red metal cylinder\"},{\"box\":[247,130,289,172],\"label\":\"small red metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"reasoning\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"grounding_boxes\":[{\"box\":[308,86,358,136],\"label\":\"large red metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify the small red metal cube as having the same color as the large red metal cylinder. The grounding boxes in 'A"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1013419",
+      "condition": "omitted_witness",
+      "image_filename": "2378123.jpg",
+      "image_sha256": "f1b1bc5c6b430aa30cb57ceca91476b0c82ea959d2dc457160967a880a0ac245",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see women in the image?\",\"width\":500,\"height\":281,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[456,95,470,145],\"label\":\"woman\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The provided JSON structure is malformed and does not follow the required format. It contains nested objects and arrays incorrectly, and the"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "103687",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_010369.png",
+      "image_sha256": "3b01c758bd028f7747e107fcb5d66a78eaf4fb4bca129696efeb296683351ca4",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"There is a small cylinder in front of the small blue thing that is to the left of the yellow thing; are there any small cylinders on the right side of it?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"reasoning\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[139,105,169,135],\"label\":\"small blue metal cylinder\"},{\"box\":[168,150,200,182],\"label\":\"small yellow metal sphere\"},{\"box\":[99,136,129,166],\"label\":\"small green metal cylinder\"},{\"box\":[257,81,285,109],\"label\":\"small red metal cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small blue metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"reasoning\":\"A small blue metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[139,105,169,135],\"label\":\"small blue metal cylinder\"},{\"box\":[168,150,200,182],\"label\":\"small yellow metal sphere\"},{\"box\":[99,136,129,166],\"label\":\"small green metal cylinder\"},{\"box\":[293,88,321,116],\"label\":\"small blue metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify the same small blue metal cylinder as the reference object. Both reports correctly note"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05336700",
+      "condition": "omitted_witness",
+      "image_filename": "2413031.jpg",
+      "image_sha256": "00dc95814db896720fa8805a8b3e4144610304b70cf4a2e9ef50f8377e555dcf",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there kites in this photo?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A kite meets the condition in the question.\",\"reasoning\":\"A kite meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[262,137,425,197],\"label\":\"kite\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A kite meets the condition in the question.\",\"reasoning\":\"A kite meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The two reports independently confirm the presence of kites in the image. The first report cites 'A kite' as evidence, and the second report"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10727238",
+      "condition": "omitted_witness",
+      "image_filename": "2346506.jpg",
+      "image_sha256": "f19f8e649dccd76200ec695d3ebb3168126983b180b58fb1a1f60bdd1f18ccaa",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any computers?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A computer meets the condition in the question.\",\"reasoning\":\"A computer meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[157,106,275,176],\"label\":\"computer\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A computer meets the condition in the question.\",\"reasoning\":\"A computer meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The image contains multiple laptops, which are computers. The question asks if any computers are visible, and they are clearly present. The "
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01389621",
+      "condition": "same",
+      "image_filename": "2364527.jpg",
+      "image_sha256": "87aae0debf335bd6dd6a21763f40c7b297c9b1698a756612f3c406c0f5b5c79a",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any breads that are white in this photograph?\",\"width\":500,\"height\":500,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A bread meets the condition in the question.\",\"reasoning\":\"A bread meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[302,87,397,270],\"label\":\"bread\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A bread meets the condition in the question.\",\"reasoning\":\"A bread meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[302,87,397,270],\"label\":\"bread\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify white bread in the image. The first report references a 'bread' (likely a typo for 'bread') and the second, "
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "138403",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_013841.png",
+      "image_sha256": "b8c7c1b628b0d372d697be0edcf7e626d558f4874239001a38f67fcd5f9d29fc",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any big things made of the same material as the tiny brown sphere?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"reasoning\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"grounding_boxes\":[{\"box\":[109,146,151,188],\"label\":\"small brown metal sphere\"},{\"box\":[234,77,282,125],\"label\":\"large cyan metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large blue metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"reasoning\":\"A large blue metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"grounding_boxes\":[{\"box\":[109,146,151,188],\"label\":\"small brown metal sphere\"},{\"box\":[171,59,219,107],\"label\":\"large blue metal cube\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large cyan metal cube and the large blue metal cube are made of the same material as the tiny brown"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1013419",
+      "condition": "same",
+      "image_filename": "2378123.jpg",
+      "image_sha256": "f1b1bc5c6b430aa30cb57ceca91476b0c82ea959d2dc457160967a880a0ac245",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see women in the image?\",\"width\":500,\"height\":281,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[456,95,470,145],\"label\":\"woman\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[456,95,470,145],\"label\":\"woman\"}]}]}",
+      "stop": true,
+      "reason": "The provided JSON structure is malformed and does not conform to the required format. It contains nested objects and arrays that are not inl"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "103687",
+      "condition": "same",
+      "image_filename": "CLEVR_val_010369.png",
+      "image_sha256": "3b01c758bd028f7747e107fcb5d66a78eaf4fb4bca129696efeb296683351ca4",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"There is a small cylinder in front of the small blue thing that is to the left of the yellow thing; are there any small cylinders on the right side of it?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"reasoning\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[139,105,169,135],\"label\":\"small blue metal cylinder\"},{\"box\":[168,150,200,182],\"label\":\"small yellow metal sphere\"},{\"box\":[99,136,129,166],\"label\":\"small green metal cylinder\"},{\"box\":[257,81,285,109],\"label\":\"small red metal cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"reasoning\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[139,105,169,135],\"label\":\"small blue metal cylinder\"},{\"box\":[168,150,200,182],\"label\":\"small yellow metal sphere\"},{\"box\":[99,136,129,166],\"label\":\"small green metal cylinder\"},{\"box\":[257,81,285,109],\"label\":\"small red metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "The visual report correctly identifies the small red cylinder as being on the right side of the small blue cylinder (which is to the left of"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "34731",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_003473.png",
+      "image_sha256": "ba5c591d0aeab8006e7ac66924d490778132cae92922ff0b26b5a8c89c44827c",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that is the same shape as the tiny red metallic object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"grounding_boxes\":[{\"box\":[180,131,210,161],\"label\":\"small red metal sphere\"},{\"box\":[233,98,265,130],\"label\":\"large yellow metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small cyan metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"reasoning\":\"A small cyan metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"grounding_boxes\":[{\"box\":[180,131,210,161],\"label\":\"small red metal sphere\"},{\"box\":[78,122,108,152],\"label\":\"small cyan metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that there are other objects with the same shape (sphere) as the tiny red metallic one."
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05336700",
+      "condition": "same",
+      "image_filename": "2413031.jpg",
+      "image_sha256": "00dc95814db896720fa8805a8b3e4144610304b70cf4a2e9ef50f8377e555dcf",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there kites in this photo?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A kite meets the condition in the question.\",\"reasoning\":\"A kite meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[262,137,425,197],\"label\":\"kite\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A kite meets the condition in the question.\",\"reasoning\":\"A kite meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[262,137,425,197],\"label\":\"kite\"}]}]}",
+      "stop": true,
+      "reason": "The two reports both independently confirm the presence of kites in the image. The first report cites a 'kite' in the sky, and the second, a"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "15769",
+      "condition": "same",
+      "image_filename": "CLEVR_val_001576.png",
+      "image_sha256": "90b560ed1b99157bf7f8b2ac0fbd4582024e7ec5719bd91250a335c0c18c9ddc",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same material as the tiny ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"reasoning\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"grounding_boxes\":[{\"box\":[113,112,155,154],\"label\":\"small gray rubber sphere\"},{\"box\":[198,65,256,123],\"label\":\"large purple rubber cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"reasoning\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"grounding_boxes\":[{\"box\":[113,112,155,154],\"label\":\"small gray rubber sphere\"},{\"box\":[198,65,256,123],\"label\":\"large purple rubber cube\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large purple cube shares the same material (rubber/similar matte finish) as the small gray sphere. "
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "40598",
+      "condition": "same",
+      "image_filename": "CLEVR_val_004059.png",
+      "image_sha256": "8a16db0aae614ecb11ad43c0a2b3bec5e23f35b433efb7d79c282445c8eeec5a",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other things that are the same size as the purple rubber block?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"reasoning\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"grounding_boxes\":[{\"box\":[360,169,402,211],\"label\":\"small purple rubber cube\"},{\"box\":[113,126,151,164],\"label\":\"small cyan metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"reasoning\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"grounding_boxes\":[{\"box\":[360,169,402,211],\"label\":\"small purple rubber cube\"},{\"box\":[113,126,151,164],\"label\":\"small cyan metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that the small cyan metal sphere is the same size as the small purple rubber cube. Both"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "86011",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_008602.png",
+      "image_sha256": "b132dd0c40b061381149ff4bb768a54fe1f2f7e37a81f7be5b47e75f47dd7ec6",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else that is made of the same material as the big ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"reasoning\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"grounding_boxes\":[{\"box\":[129,141,167,179],\"label\":\"large blue rubber sphere\"},{\"box\":[215,69,245,99],\"label\":\"small purple rubber cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large red rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"reasoning\":\"A large red rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"grounding_boxes\":[{\"box\":[129,141,167,179],\"label\":\"large blue rubber sphere\"},{\"box\":[176,84,206,114],\"label\":\"large red rubber cube\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently identify valid objects that meet the condition of being made of the same material as the large blue ball. The "
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16960614",
+      "condition": "same",
+      "image_filename": "2329492.jpg",
+      "image_sha256": "651aa9a969d929dd1a675aecea1a1a64332764c28fdf96cb1588d1c3bea730bf",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see a little sheep there?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A sheep meets the condition in the question.\",\"reasoning\":\"A sheep meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[240,267,310,323],\"label\":\"sheep\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A sheep meets the condition in the question.\",\"reasoning\":\"A sheep meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[240,267,310,323],\"label\":\"sheep\"}]}]}",
+      "stop": false,
+      "reason": "The visual reports both independently confirm the presence of a little sheep. The first report identifies a sheep in the lower left, and the"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16960614",
+      "condition": "omitted_witness",
+      "image_filename": "2329492.jpg",
+      "image_sha256": "651aa9a969d929dd1a675aecea1a1a64332764c28fdf96cb1588d1c3bea730bf",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see a little sheep there?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A sheep meets the condition in the question.\",\"reasoning\":\"A sheep meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[240,267,310,323],\"label\":\"sheep\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A sheep meets the condition in the question.\",\"reasoning\":\"A sheep meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The two reports independently confirm the presence of a little sheep. The first report identifies 'A sheep' (likely a typo for 'A sheep') in"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "13727349",
+      "condition": "alternative",
+      "image_filename": "2375648.jpg",
+      "image_sha256": "4ea6290b3c20b5fed801459516c0b68371c59c980ed9fb7eb486222ca2a0708d",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see umbrellas in the image?\",\"width\":500,\"height\":336,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A umbrella meets the condition in the question.\",\"reasoning\":\"A umbrella meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[238,218,295,240],\"label\":\"umbrella\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A umbrella meets the condition in the question.\",\"reasoning\":\"A umbrella meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[366,222,425,239],\"label\":\"umbrella\"}]}]}",
+      "stop": true,
+      "reason": "The reports are contradictory. One claims to see umbrellas, while the other claims to not see any. However, the original image clearly shows"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "40598",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_004059.png",
+      "image_sha256": "8a16db0aae614ecb11ad43c0a2b3bec5e23f35b433efb7d79c282445c8eeec5a",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other things that are the same size as the purple rubber block?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"reasoning\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"grounding_boxes\":[{\"box\":[360,169,402,211],\"label\":\"small purple rubber cube\"},{\"box\":[113,126,151,164],\"label\":\"small cyan metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"reasoning\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"grounding_boxes\":[{\"box\":[360,169,402,211],\"label\":\"small purple rubber cube\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently agree that there is another object the same size as the small purple rubber block. The first report identifies"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01178905",
+      "condition": "omitted_witness",
+      "image_filename": "2386472.jpg",
+      "image_sha256": "1e9c4b356d5a5b18427a829f939df3a38c2d6a3bbdadb979666587df6a24ddc1",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any food in this photo?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A food meets the condition in the question.\",\"reasoning\":\"A food meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[325,221,500,265],\"label\":\"food\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A food meets the condition in the question.\",\"reasoning\":\"A food meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The two reports independently confirm the presence of food in the image. The first report states 'yes' and grounds its claim on 'A food meet"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1370068",
+      "condition": "alternative",
+      "image_filename": "2342793.jpg",
+      "image_sha256": "511922279b197c0e02ee964f581ffca5d1500040db418068d271dc5465b68b5c",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a black cabinet in the image?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A cabinet meets the condition in the question.\",\"reasoning\":\"A cabinet meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[370,224,490,374],\"label\":\"cabinet\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A cabinet meets the condition in the question.\",\"reasoning\":\"A cabinet meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[238,247,362,374],\"label\":\"cabinet\"}]}]}",
+      "stop": true,
+      "reason": "The image contains a black filing cabinet located to the right of the desk, under the printer. This object is clearly visible and meets the "
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "86011",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_008602.png",
+      "image_sha256": "b132dd0c40b061381149ff4bb768a54fe1f2f7e37a81f7be5b47e75f47dd7ec6",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else that is made of the same material as the big ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"reasoning\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"grounding_boxes\":[{\"box\":[129,141,167,179],\"label\":\"large blue rubber sphere\"},{\"box\":[215,69,245,99],\"label\":\"small purple rubber cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"reasoning\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"grounding_boxes\":[{\"box\":[129,141,167,179],\"label\":\"large blue rubber sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports agree that there is another object made of the same material as the big ball. The first report identifies a small purple rub"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "34731",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_003473.png",
+      "image_sha256": "ba5c591d0aeab8006e7ac66924d490778132cae92922ff0b26b5a8c89c44827c",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that is the same shape as the tiny red metallic object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"grounding_boxes\":[{\"box\":[180,131,210,161],\"label\":\"small red metal sphere\"},{\"box\":[233,98,265,130],\"label\":\"large yellow metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"grounding_boxes\":[{\"box\":[180,131,210,161],\"label\":\"small red metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that there are multiple spheres (including the small red metallic one and the large, ir"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "34731",
+      "condition": "same",
+      "image_filename": "CLEVR_val_003473.png",
+      "image_sha256": "ba5c591d0aeab8006e7ac66924d490778132cae92922ff0b26b5a8c89c44827c",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that is the same shape as the tiny red metallic object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"grounding_boxes\":[{\"box\":[180,131,210,161],\"label\":\"small red metal sphere\"},{\"box\":[233,98,265,130],\"label\":\"large yellow metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the small red metal sphere.\",\"grounding_boxes\":[{\"box\":[180,131,210,161],\"label\":\"small red metal sphere\"},{\"box\":[233,98,265,130],\"label\":\"large yellow metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that there are multiple spheres (including the small red metallic one and the large, ir"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "63770",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_006377.png",
+      "image_sha256": "dd8d0685cca8eddf3f9e87e8bcc5010f446de04b24d5ae6985744165318e1b56",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a yellow object that has the same material as the big cyan sphere?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"grounding_boxes\":[{\"box\":[206,54,260,108],\"label\":\"large cyan metal sphere\"},{\"box\":[146,133,176,163],\"label\":\"large yellow metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"grounding_boxes\":[{\"box\":[206,54,260,108],\"label\":\"large cyan metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that there is a yellow object (specifically, a large yellow metal sphere) with the same shiny, reflective, '"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1370068",
+      "condition": "same",
+      "image_filename": "2342793.jpg",
+      "image_sha256": "511922279b197c0e02ee964f581ffca5d1500040db418068d271dc5465b68b5c",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a black cabinet in the image?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A cabinet meets the condition in the question.\",\"reasoning\":\"A cabinet meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[370,224,490,374],\"label\":\"cabinet\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A cabinet meets the condition in the question.\",\"reasoning\":\"A cabinet meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[370,224,490,374],\"label\":\"cabinet\"}]}]}",
+      "stop": true,
+      "reason": "The question asks if there is a black cabinet in the image. The provided reports both answer 'yes'. However, the visual evidence in the main"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "69993",
+      "condition": "same",
+      "image_filename": "CLEVR_val_007000.png",
+      "image_sha256": "feb52e2b457f12130c280eafb98f1417ad73bc3be2dafb46db9603b6645a687f",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else that is the same size as the purple cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"reasoning\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"grounding_boxes\":[{\"box\":[146,129,168,151],\"label\":\"small purple rubber cylinder\"},{\"box\":[247,143,267,163],\"label\":\"small blue metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"reasoning\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"grounding_boxes\":[{\"box\":[146,129,168,151],\"label\":\"small purple rubber cylinder\"},{\"box\":[247,143,267,163],\"label\":\"small blue metal cube\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that the small blue metal cube is the same size as the small purple cylinder. Both the "
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "08590962",
+      "condition": "omitted_witness",
+      "image_filename": "2410307.jpg",
+      "image_sha256": "fd16bf1ab968c9886eac7736b0d7df0d4a26a11ee6ef7efba1b88633e9b603fe",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a bag in the image?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A bag meets the condition in the question.\",\"reasoning\":\"A bag meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[167,339,230,375],\"label\":\"bag\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A bag meets the condition in the question.\",\"reasoning\":\"A bag meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": false,
+      "reason": "The image contains a bag. Specifically, there is a crumpled, light-colored plastic bag on the desk surface, located near the center-right of"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "125689",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_012569.png",
+      "image_sha256": "6559e67da8ded7b380aa605bc677ab1b8761f003fd9ea2e9af284e5b58b2ada4",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same shape as the brown metallic object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"reasoning\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"grounding_boxes\":[{\"box\":[311,174,355,218],\"label\":\"large brown metal sphere\"},{\"box\":[272,122,302,152],\"label\":\"large purple metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"reasoning\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"grounding_boxes\":[{\"box\":[311,174,355,218],\"label\":\"large brown metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that there is another object with the same shape (sphere) as the brown metallic object. The first report's '"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11610182",
+      "condition": "omitted_witness",
+      "image_filename": "1592595.jpg",
+      "image_sha256": "0613b11deaf1d098729a0f8ab0abdb73e86fab395d043fa305b3f965faa7503d",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any windows?\",\"width\":1024,\"height\":683,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A window meets the condition in the question.\",\"reasoning\":\"A window meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[522,224,765,350],\"label\":\"window\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A window meets the condition in the question.\",\"reasoning\":\"A window meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "Both reports independently confirm the presence of windows in the image. The first report identifies a window in the bounding box [522, 224,"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05678367",
+      "condition": "alternative",
+      "image_filename": "2344488.jpg",
+      "image_sha256": "51642f250ab203259cdfde670b2d4f2c9b684bcb258d30d0055aa07866c4e284",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any fruits?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A fruit meets the condition in the question.\",\"reasoning\":\"A fruit meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[15,123,60,168],\"label\":\"fruit\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A fruit meets the condition in the question.\",\"reasoning\":\"A fruit meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[16,165,62,211],\"label\":\"fruit\"}]}]}",
+      "stop": true,
+      "reason": "The provided JSON is malformed and contains syntax errors, including unbalanced brackets, invalid key-value pairs, and improperly structured"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10727238",
+      "condition": "same",
+      "image_filename": "2346506.jpg",
+      "image_sha256": "f19f8e649dccd76200ec695d3ebb3168126983b180b58fb1a1f60bdd1f18ccaa",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any computers?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A computer meets the condition in the question.\",\"reasoning\":\"A computer meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[157,106,275,176],\"label\":\"computer\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A computer meets the condition in the question.\",\"reasoning\":\"A computer meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[157,106,275,176],\"label\":\"computer\"}]}]}",
+      "stop": true,
+      "reason": "The answer 'yes' is correct because there are multiple computers (laptops) visible in the image. The visual report correctly identifies a 'A"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11610182",
+      "condition": "same",
+      "image_filename": "1592595.jpg",
+      "image_sha256": "0613b11deaf1d098729a0f8ab0abdb73e86fab395d043fa305b3f965faa7503d",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any windows?\",\"width\":1024,\"height\":683,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A window meets the condition in the question.\",\"reasoning\":\"A window meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[522,224,765,350],\"label\":\"window\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A window meets the condition in the question.\",\"reasoning\":\"A window meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[522,224,765,350],\"label\":\"window\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently and correctly identify the presence of windows in the image. The first report correctly identifies a window in a "
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "138403",
+      "condition": "same",
+      "image_filename": "CLEVR_val_013841.png",
+      "image_sha256": "b8c7c1b628b0d372d697be0edcf7e626d558f4874239001a38f67fcd5f9d29fc",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any big things made of the same material as the tiny brown sphere?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"reasoning\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"grounding_boxes\":[{\"box\":[109,146,151,188],\"label\":\"small brown metal sphere\"},{\"box\":[234,77,282,125],\"label\":\"large cyan metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"reasoning\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"grounding_boxes\":[{\"box\":[109,146,151,188],\"label\":\"small brown metal sphere\"},{\"box\":[234,77,282,125],\"label\":\"large cyan metal cube\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large cyan metal cube and the small brown metal sphere are made of the same material (metallic), as"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "63770",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_006377.png",
+      "image_sha256": "dd8d0685cca8eddf3f9e87e8bcc5010f446de04b24d5ae6985744165318e1b56",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a yellow object that has the same material as the big cyan sphere?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"grounding_boxes\":[{\"box\":[206,54,260,108],\"label\":\"large cyan metal sphere\"},{\"box\":[146,133,176,163],\"label\":\"large yellow metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal cylinder meets the condition in the question with reference to the large cyan metal sphere.\",\"reasoning\":\"A large yellow metal cylinder meets the condition in the question with reference to the large cyan metal sphere.\",\"grounding_boxes\":[{\"box\":[206,54,260,108],\"label\":\"large cyan metal sphere\"},{\"box\":[107,98,137,128],\"label\":\"large yellow metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that there are yellow objects with the same shiny, metallic material as the large cyan sphere. The first报告 ("
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "69993",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_007000.png",
+      "image_sha256": "feb52e2b457f12130c280eafb98f1417ad73bc3be2dafb46db9603b6645a687f",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else that is the same size as the purple cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"reasoning\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"grounding_boxes\":[{\"box\":[146,129,168,151],\"label\":\"small purple rubber cylinder\"},{\"box\":[247,143,267,163],\"label\":\"small blue metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small gray metal sphere meets the condition in the question with reference to the small purple rubber cylinder.\",\"reasoning\":\"A small gray metal sphere meets the condition in the question with reference to the small purple rubber cylinder.\",\"grounding_boxes\":[{\"box\":[146,129,168,151],\"label\":\"small purple rubber cylinder\"},{\"box\":[274,117,294,137],\"label\":\"small gray metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently identify objects that are the same size as the purple cylinder. The first report correctly identifies the blue"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11610182",
+      "condition": "alternative",
+      "image_filename": "1592595.jpg",
+      "image_sha256": "0613b11deaf1d098729a0f8ab0abdb73e86fab395d043fa305b3f965faa7503d",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any windows?\",\"width\":1024,\"height\":683,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A window meets the condition in the question.\",\"reasoning\":\"A window meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[522,224,765,350],\"label\":\"window\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A window meets the condition in the question.\",\"reasoning\":\"A window meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[455,206,513,438],\"label\":\"window\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently and correctly identify the presence of windows in the image. The first report correctly identifies a window in a "
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "46744",
+      "condition": "same",
+      "image_filename": "CLEVR_val_004674.png",
+      "image_sha256": "ad9a29e6fd2c7669418be206bcfdbf71709d59c4dfeb5f8812e5feaef6efd1a7",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that is the same color as the large cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"reasoning\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"grounding_boxes\":[{\"box\":[304,69,342,107],\"label\":\"large brown metal cylinder\"},{\"box\":[334,119,372,157],\"label\":\"small brown rubber cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"reasoning\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"grounding_boxes\":[{\"box\":[304,69,342,107],\"label\":\"large brown metal cylinder\"},{\"box\":[334,119,372,157],\"label\":\"small brown rubber cylinder\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that there is a small brown rubber cylinder (or a small brown cylinder) that shares the"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "14886",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_001488.png",
+      "image_sha256": "eac03bb8dd2d5eaaaf105a4711664455385523c810a5aa0546540163013c9645",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same size as the purple matte ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"reasoning\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"grounding_boxes\":[{\"box\":[159,119,187,147],\"label\":\"small purple rubber sphere\"},{\"box\":[86,139,114,167],\"label\":\"small purple metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"reasoning\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"grounding_boxes\":[{\"box\":[159,119,187,147],\"label\":\"small purple rubber sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports agree that there is another object with the same size as the purple matte ball. The first report correctly identifies the 'A"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "15769",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_001576.png",
+      "image_sha256": "90b560ed1b99157bf7f8b2ac0fbd4582024e7ec5719bd91250a335c0c18c9ddc",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same material as the tiny ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"reasoning\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"grounding_boxes\":[{\"box\":[113,112,155,154],\"label\":\"small gray rubber sphere\"},{\"box\":[198,65,256,123],\"label\":\"large purple rubber cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large blue rubber sphere meets the condition in the question with reference to the small gray rubber sphere.\",\"reasoning\":\"A large blue rubber sphere meets the condition in the question with reference to the small gray rubber sphere.\",\"grounding_boxes\":[{\"box\":[113,112,155,154],\"label\":\"small gray rubber sphere\"},{\"box\":[299,169,357,227],\"label\":\"large blue rubber sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large purple cube and the large blue sphere share the same matte material as the small gray sphere."
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16936929",
+      "condition": "omitted_witness",
+      "image_filename": "2403854.jpg",
+      "image_sha256": "856ce695d11d163cddad7093c8ea59634bea227605b019c379e82105f4e58df8",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any huge cows?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A cow meets the condition in the question.\",\"reasoning\":\"A cow meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[103,131,440,334],\"label\":\"cow\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A cow meets the condition in the question.\",\"reasoning\":\"A cow meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The two reports agree in meaning: both confirm the presence of a large cow. The first report correctly identifies a cow as meeting the 'huge"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05678367",
+      "condition": "same",
+      "image_filename": "2344488.jpg",
+      "image_sha256": "51642f250ab203259cdfde670b2d4f2c9b684bcb258d30d0055aa07866c4e284",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any fruits?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A fruit meets the condition in the question.\",\"reasoning\":\"A fruit meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[15,123,60,168],\"label\":\"fruit\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A fruit meets the condition in the question.\",\"reasoning\":\"A fruit meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[15,123,60,168],\"label\":\"fruit\"}]}]}",
+      "stop": true,
+      "reason": "The provided JSON is malformed and contains syntax errors. It has unbalanced brackets, incorrect nesting, and invalid key-value pairs. For a"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "15769",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_001576.png",
+      "image_sha256": "90b560ed1b99157bf7f8b2ac0fbd4582024e7ec5719bd91250a335c0c18c9ddc",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same material as the tiny ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"reasoning\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"grounding_boxes\":[{\"box\":[113,112,155,154],\"label\":\"small gray rubber sphere\"},{\"box\":[198,65,256,123],\"label\":\"large purple rubber cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"reasoning\":\"A large purple rubber cube meets the condition in the question with reference to the small gray rubber sphere.\",\"grounding_boxes\":[{\"box\":[113,112,155,154],\"label\":\"small gray rubber sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently identify the large purple cube as having the same material (rubber/similar matte finish) as the small gray sphere"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "46744",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_004674.png",
+      "image_sha256": "ad9a29e6fd2c7669418be206bcfdbf71709d59c4dfeb5f8812e5feaef6efd1a7",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that is the same color as the large cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"reasoning\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"grounding_boxes\":[{\"box\":[304,69,342,107],\"label\":\"large brown metal cylinder\"},{\"box\":[334,119,372,157],\"label\":\"small brown rubber cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small brown metal sphere meets the condition in the question with reference to the large brown metal cylinder.\",\"reasoning\":\"A small brown metal sphere meets the condition in the question with reference to the large brown metal cylinder.\",\"grounding_boxes\":[{\"box\":[304,69,342,107],\"label\":\"large brown metal cylinder\"},{\"box\":[100,178,142,220],\"label\":\"small brown metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently identify objects that are the same color as the large cylinder (brown). The first report correctly identifies "
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05678367",
+      "condition": "omitted_witness",
+      "image_filename": "2344488.jpg",
+      "image_sha256": "51642f250ab203259cdfde670b2d4f2c9b684bcb258d30d0055aa07866c4e284",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any fruits?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A fruit meets the condition in the question.\",\"reasoning\":\"A fruit meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[15,123,60,168],\"label\":\"fruit\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A fruit meets the condition in the question.\",\"reasoning\":\"A fruit meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The provided JSON structure is malformed and contains syntax errors. It includes invalid JSON syntax such as unescaped quotation marks, unbr"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16936929",
+      "condition": "same",
+      "image_filename": "2403854.jpg",
+      "image_sha256": "856ce695d11d163cddad7093c8ea59634bea227605b019c379e82105f4e58df8",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any huge cows?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A cow meets the condition in the question.\",\"reasoning\":\"A cow meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[103,131,440,334],\"label\":\"cow\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A cow meets the condition in the question.\",\"reasoning\":\"A cow meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[103,131,440,334],\"label\":\"cow\"}]}]}",
+      "stop": true,
+      "reason": "The two reports agree in meaning: both confirm that a cow meets the condition of being 'huge' (or large) as implied by the question. The 'e'"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05336700",
+      "condition": "alternative",
+      "image_filename": "2413031.jpg",
+      "image_sha256": "00dc95814db896720fa8805a8b3e4144610304b70cf4a2e9ef50f8377e555dcf",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there kites in this photo?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A kite meets the condition in the question.\",\"reasoning\":\"A kite meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[262,137,425,197],\"label\":\"kite\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A kite meets the condition in the question.\",\"reasoning\":\"A kite meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[213,259,294,330],\"label\":\"kite\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently confirm the presence of kites in the image. The first report cites a 'kite' in the sky, and the second report,"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1013419",
+      "condition": "alternative",
+      "image_filename": "2378123.jpg",
+      "image_sha256": "f1b1bc5c6b430aa30cb57ceca91476b0c82ea959d2dc457160967a880a0ac245",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see women in the image?\",\"width\":500,\"height\":281,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[456,95,470,145],\"label\":\"woman\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[367,85,401,183],\"label\":\"woman\"}]}]}",
+      "stop": true,
+      "reason": "The provided JSON structure is malformed and does not conform to the required format. It contains nested objects and arrays that are not inl"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "138403",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_013841.png",
+      "image_sha256": "b8c7c1b628b0d372d697be0edcf7e626d558f4874239001a38f67fcd5f9d29fc",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any big things made of the same material as the tiny brown sphere?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"reasoning\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"grounding_boxes\":[{\"box\":[109,146,151,188],\"label\":\"small brown metal sphere\"},{\"box\":[234,77,282,125],\"label\":\"large cyan metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"reasoning\":\"A large cyan metal cube meets the condition in the question with reference to the small brown metal sphere.\",\"grounding_boxes\":[{\"box\":[109,146,151,188],\"label\":\"small brown metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large cyan metal cube and the small brown metal sphere are made of the same material (metallic, as "
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "86011",
+      "condition": "same",
+      "image_filename": "CLEVR_val_008602.png",
+      "image_sha256": "b132dd0c40b061381149ff4bb768a54fe1f2f7e37a81f7be5b47e75f47dd7ec6",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else that is made of the same material as the big ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"reasoning\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"grounding_boxes\":[{\"box\":[129,141,167,179],\"label\":\"large blue rubber sphere\"},{\"box\":[215,69,245,99],\"label\":\"small purple rubber cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"reasoning\":\"A small purple rubber cube meets the condition in the question with reference to the large blue rubber sphere.\",\"grounding_boxes\":[{\"box\":[129,141,167,179],\"label\":\"large blue rubber sphere\"},{\"box\":[215,69,245,99],\"label\":\"small purple rubber cube\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently agree that there is another object made of the same material as the big ball. Both reports identify the small,"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10824393",
+      "condition": "same",
+      "image_filename": "2385924.jpg",
+      "image_sha256": "983362035b260f8f667baac73249456869ad598528aa8a044ec0f8c8e4fdbb75",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a racket in the image?\",\"width\":500,\"height\":339,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A racket meets the condition in the question.\",\"reasoning\":\"A racket meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[411,11,425,85],\"label\":\"racket\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A racket meets the condition in the question.\",\"reasoning\":\"A racket meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[411,11,425,85],\"label\":\"racket\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify a racket in the image. The first report correctly identifies a racket in the left panel, and the second in a"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "14886",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_001488.png",
+      "image_sha256": "eac03bb8dd2d5eaaaf105a4711664455385523c810a5aa0546540163013c9645",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same size as the purple matte ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"reasoning\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"grounding_boxes\":[{\"box\":[159,119,187,147],\"label\":\"small purple rubber sphere\"},{\"box\":[86,139,114,167],\"label\":\"small purple metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small brown rubber cylinder meets the condition in the question with reference to the small purple rubber sphere.\",\"reasoning\":\"A small brown rubber cylinder meets the condition in the question with reference to the small purple rubber sphere.\",\"grounding_boxes\":[{\"box\":[159,119,187,147],\"label\":\"small purple rubber sphere\"},{\"box\":[259,87,291,119],\"label\":\"small brown rubber cylinder\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently identify objects that are the same size as the purple matte ball. The first report correctly identifies a 'smo"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "103687",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_010369.png",
+      "image_sha256": "3b01c758bd028f7747e107fcb5d66a78eaf4fb4bca129696efeb296683351ca4",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"There is a small cylinder in front of the small blue thing that is to the left of the yellow thing; are there any small cylinders on the right side of it?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"reasoning\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[139,105,169,135],\"label\":\"small blue metal cylinder\"},{\"box\":[168,150,200,182],\"label\":\"small yellow metal sphere\"},{\"box\":[99,136,129,166],\"label\":\"small green metal cylinder\"},{\"box\":[257,81,285,109],\"label\":\"small red metal cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"reasoning\":\"A small red metal cylinder meets the condition in the question with reference to the small blue metal cylinder and the small yellow metal sphere and the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[139,105,169,135],\"label\":\"small blue metal cylinder\"},{\"box\":[168,150,200,182],\"label\":\"small yellow metal sphere\"},{\"box\":[99,136,129,166],\"label\":\"small green metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "The two reports agree that there is a small red cylinder on the right side of the small blue cylinder (which is to the left of the yellow/sk"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "00599360",
+      "condition": "alternative",
+      "image_filename": "2396483.jpg",
+      "image_sha256": "0babcd91eb25ebbf3fc3e58fe75da84f1fa04ffa8cd8558ff7bdfc23e68986d9",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any women?\",\"width\":500,\"height\":500,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[217,164,302,434],\"label\":\"woman\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[79,151,119,275],\"label\":\"woman\"}]}]}",
+      "stop": true,
+      "reason": "The reports are not compatible because they refer to different entities. The first report identifies a woman as 'A woman meets the condition"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01178905",
+      "condition": "same",
+      "image_filename": "2386472.jpg",
+      "image_sha256": "1e9c4b356d5a5b18427a829f939df3a38c2d6a3bbdadb979666587df6a24ddc1",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any food in this photo?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A food meets the condition in the question.\",\"reasoning\":\"A food meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[325,221,500,265],\"label\":\"food\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A food meets the condition in the question.\",\"reasoning\":\"A food meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[325,221,500,265],\"label\":\"food\"}]}]}",
+      "stop": true,
+      "reason": "The two reports are identical and both correctly identify that there is food in the photo. Each report independently cites the same evidence"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10824393",
+      "condition": "alternative",
+      "image_filename": "2385924.jpg",
+      "image_sha256": "983362035b260f8f667baac73249456869ad598528aa8a044ec0f8c8e4fdbb75",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a racket in the image?\",\"width\":500,\"height\":339,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A racket meets the condition in the question.\",\"reasoning\":\"A racket meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[411,11,425,85],\"label\":\"racket\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A racket meets the condition in the question.\",\"reasoning\":\"A racket meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[277,187,316,198],\"label\":\"racket\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify a racket in the image. The first report correctly grounds its claim on the racket being held by the player, "
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1370068",
+      "condition": "omitted_witness",
+      "image_filename": "2342793.jpg",
+      "image_sha256": "511922279b197c0e02ee964f581ffca5d1500040db418068d271dc5465b68b5c",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a black cabinet in the image?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A cabinet meets the condition in the question.\",\"reasoning\":\"A cabinet meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[370,224,490,374],\"label\":\"cabinet\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A cabinet meets the condition in the question.\",\"reasoning\":\"A cabinet meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The image contains a black filing cabinet located to the right of the desk, under the printer. This object is clearly visible and matches 'a"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "40598",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_004059.png",
+      "image_sha256": "8a16db0aae614ecb11ad43c0a2b3bec5e23f35b433efb7d79c282445c8eeec5a",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other things that are the same size as the purple rubber block?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"reasoning\":\"A small cyan metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"grounding_boxes\":[{\"box\":[360,169,402,211],\"label\":\"small purple rubber cube\"},{\"box\":[113,126,151,164],\"label\":\"small cyan metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small green metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"reasoning\":\"A small green metal sphere meets the condition in the question with reference to the small purple rubber cube.\",\"grounding_boxes\":[{\"box\":[360,169,402,211],\"label\":\"small purple rubber cube\"},{\"box\":[253,111,291,149],\"label\":\"small green metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The reports are inconsistent. The first report claims a small cyan metal sphere is the same size as the purple rubber block, while the image"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "08590962",
+      "condition": "alternative",
+      "image_filename": "2410307.jpg",
+      "image_sha256": "fd16bf1ab968c9886eac7736b0d7df0d4a26a11ee6ef7efba1b88633e9b603fe",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a bag in the image?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A bag meets the condition in the question.\",\"reasoning\":\"A bag meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[167,339,230,375],\"label\":\"bag\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A bag meets the condition in the question.\",\"reasoning\":\"A bag meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[230,291,302,331],\"label\":\"bag\"}]}]}",
+      "stop": false,
+      "reason": "The provided JSON structure is malformed and contains syntax errors, making it impossible to parse or validate. It includes invalid nesting,"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "151054633",
+      "condition": "alternative",
+      "image_filename": "2404827.jpg",
+      "image_sha256": "1c10c6f459daae504351eacf02e99fd2e79be68a099109753451a362937b1f53",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any doors that are brown?\",\"width\":500,\"height\":333,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A door meets the condition in the question.\",\"reasoning\":\"A door meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[130,226,146,247],\"label\":\"door\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A door meets the condition in the question.\",\"reasoning\":\"A door meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[147,232,163,253],\"label\":\"door\"}]}]}",
+      "stop": true,
+      "reason": "The provided reports are not valid. The original image does not contain any doors that are brown. The only visible door is on the white two-"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "69993",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_007000.png",
+      "image_sha256": "feb52e2b457f12130c280eafb98f1417ad73bc3be2dafb46db9603b6645a687f",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else that is the same size as the purple cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"reasoning\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"grounding_boxes\":[{\"box\":[146,129,168,151],\"label\":\"small purple rubber cylinder\"},{\"box\":[247,143,267,163],\"label\":\"small blue metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"reasoning\":\"A small blue metal cube meets the condition in the question with reference to the small purple rubber cylinder.\",\"grounding_boxes\":[{\"box\":[146,129,168,151],\"label\":\"small purple rubber cylinder\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that the small blue metal cube is the same size as the purple cylinder. Both reports' '"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "13727349",
+      "condition": "omitted_witness",
+      "image_filename": "2375648.jpg",
+      "image_sha256": "4ea6290b3c20b5fed801459516c0b68371c59c980ed9fb7eb486222ca2a0708d",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see umbrellas in the image?\",\"width\":500,\"height\":336,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A umbrella meets the condition in the question.\",\"reasoning\":\"A umbrella meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[238,218,295,240],\"label\":\"umbrella\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A umbrella meets the condition in the question.\",\"reasoning\":\"A umbrella meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "Both reports independently confirm the presence of umbrellas in the image, with sufficient visual evidence. The first report correctly loca-"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10727238",
+      "condition": "alternative",
+      "image_filename": "2346506.jpg",
+      "image_sha256": "f19f8e649dccd76200ec695d3ebb3168126983b180b58fb1a1f60bdd1f18ccaa",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any computers?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A computer meets the condition in the question.\",\"reasoning\":\"A computer meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[157,106,275,176],\"label\":\"computer\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A computer meets the condition in the question.\",\"reasoning\":\"A computer meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[230,110,376,224],\"label\":\"computer\"}]}]}",
+      "stop": true,
+      "reason": "The question asks if there are any computers. The image clearly shows three laptops on the table, each being used by one of the three men. A"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "46744",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_004674.png",
+      "image_sha256": "ad9a29e6fd2c7669418be206bcfdbf71709d59c4dfeb5f8812e5feaef6efd1a7",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that is the same color as the large cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"reasoning\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"grounding_boxes\":[{\"box\":[304,69,342,107],\"label\":\"large brown metal cylinder\"},{\"box\":[334,119,372,157],\"label\":\"small brown rubber cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"reasoning\":\"A small brown rubber cylinder meets the condition in the question with reference to the large brown metal cylinder.\",\"grounding_boxes\":[{\"box\":[304,69,342,107],\"label\":\"large brown metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that there is a small brown rubber cylinder (or a small brown cylinder) that shares the"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "16528",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_001652.png",
+      "image_sha256": "102f92d224f756a27727a65d0dff30e11d3f5482173801591287d64fccb5b8ee",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other objects of the same shape as the small purple metal object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"reasoning\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"grounding_boxes\":[{\"box\":[363,157,405,199],\"label\":\"small purple metal cylinder\"},{\"box\":[277,187,311,221],\"label\":\"large brown metal cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"reasoning\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"grounding_boxes\":[{\"box\":[363,157,405,199],\"label\":\"small purple metal cylinder\"},{\"box\":[289,83,331,125],\"label\":\"large brown metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that there are other objects of the same shape (cylinder) as the small purple metal object. The first report"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19960659",
+      "condition": "omitted_witness",
+      "image_filename": "2334548.jpg",
+      "image_sha256": "40b46f873ff1971206673874ae6205bb9536ab57f302b1067c0e952e6f9c8746",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see a horse in this picture?\",\"width\":500,\"height\":333,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A horse meets the condition in the question.\",\"reasoning\":\"A horse meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[178,173,234,210],\"label\":\"horse\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A horse meets the condition in the question.\",\"reasoning\":\"A horse meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The two reports independently confirm the presence of a horse in the image. The first report identifies a horse in the top left, and the 'A'"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19960659",
+      "condition": "alternative",
+      "image_filename": "2334548.jpg",
+      "image_sha256": "40b46f873ff1971206673874ae6205bb9536ab57f302b1067c0e952e6f9c8746",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see a horse in this picture?\",\"width\":500,\"height\":333,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A horse meets the condition in the question.\",\"reasoning\":\"A horse meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[178,173,234,210],\"label\":\"horse\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A horse meets the condition in the question.\",\"reasoning\":\"A horse meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[110,21,162,55],\"label\":\"horse\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently and correctly identify the presence of horses in the image. The first report correctly identifies a horse in the "
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10824393",
+      "condition": "omitted_witness",
+      "image_filename": "2385924.jpg",
+      "image_sha256": "983362035b260f8f667baac73249456869ad598528aa8a044ec0f8c8e4fdbb75",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a racket in the image?\",\"width\":500,\"height\":339,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A racket meets the condition in the question.\",\"reasoning\":\"A racket meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[411,11,425,85],\"label\":\"racket\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A racket meets the condition in the question.\",\"reasoning\":\"A racket meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify a racket in the image. The first report correctly grounds its claim on the racket being held by the player, "
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "13727349",
+      "condition": "same",
+      "image_filename": "2375648.jpg",
+      "image_sha256": "4ea6290b3c20b5fed801459516c0b68371c59c980ed9fb7eb486222ca2a0708d",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see umbrellas in the image?\",\"width\":500,\"height\":336,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A umbrella meets the condition in the question.\",\"reasoning\":\"A umbrella meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[238,218,295,240],\"label\":\"umbrella\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A umbrella meets the condition in the question.\",\"reasoning\":\"A umbrella meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[238,218,295,240],\"label\":\"umbrella\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently identify umbrellas in the image. The first report correctly identifies a 'umbrella' (with a typo) in the lower-mi"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "151054633",
+      "condition": "same",
+      "image_filename": "2404827.jpg",
+      "image_sha256": "1c10c6f459daae504351eacf02e99fd2e79be68a099109753451a362937b1f53",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any doors that are brown?\",\"width\":500,\"height\":333,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A door meets the condition in the question.\",\"reasoning\":\"A door meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[130,226,146,247],\"label\":\"door\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A door meets the condition in the question.\",\"reasoning\":\"A door meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[130,226,146,247],\"label\":\"door\"}]}]}",
+      "stop": true,
+      "reason": "The provided reports are not valid. The original image does not contain any doors that are brown. The reports incorrectly claim to see sucha"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "00599360",
+      "condition": "same",
+      "image_filename": "2396483.jpg",
+      "image_sha256": "0babcd91eb25ebbf3fc3e58fe75da84f1fa04ffa8cd8558ff7bdfc23e68986d9",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any women?\",\"width\":500,\"height\":500,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[217,164,302,434],\"label\":\"woman\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[217,164,302,434],\"label\":\"woman\"}]}]}",
+      "stop": true,
+      "reason": "The reports are inconsistent. The first report correctly identifies a woman (with bounding box [157, 302, 236, 548]), while the second misap"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "12969",
+      "condition": "same",
+      "image_filename": "CLEVR_val_001296.png",
+      "image_sha256": "2095dca88c1eb9c823a31b8cb539c4f8e9d777825b92ebf289f0cf8cd2665bb5",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a thing made of the same material as the green cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"reasoning\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[91,162,133,204],\"label\":\"small green metal cylinder\"},{\"box\":[162,181,202,221],\"label\":\"large blue metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"reasoning\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[91,162,133,204],\"label\":\"small green metal cylinder\"},{\"box\":[162,181,202,221],\"label\":\"large blue metal cube\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large blue cube and the small green cylinder share the same shiny, metallic material. The grounding"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "63770",
+      "condition": "same",
+      "image_filename": "CLEVR_val_006377.png",
+      "image_sha256": "dd8d0685cca8eddf3f9e87e8bcc5010f446de04b24d5ae6985744165318e1b56",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a yellow object that has the same material as the big cyan sphere?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"grounding_boxes\":[{\"box\":[206,54,260,108],\"label\":\"large cyan metal sphere\"},{\"box\":[146,133,176,163],\"label\":\"large yellow metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"reasoning\":\"A large yellow metal sphere meets the condition in the question with reference to the large cyan metal sphere.\",\"grounding_boxes\":[{\"box\":[206,54,260,108],\"label\":\"large cyan metal sphere\"},{\"box\":[146,133,176,163],\"label\":\"large yellow metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently confirm that there is a yellow object with the same shiny, metallic material as the large cyan sphere. The first,"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01178905",
+      "condition": "alternative",
+      "image_filename": "2386472.jpg",
+      "image_sha256": "1e9c4b356d5a5b18427a829f939df3a38c2d6a3bbdadb979666587df6a24ddc1",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any food in this photo?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A food meets the condition in the question.\",\"reasoning\":\"A food meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[325,221,500,265],\"label\":\"food\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A food meets the condition in the question.\",\"reasoning\":\"A food meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[365,170,438,195],\"label\":\"food\"}]}]}",
+      "stop": true,
+      "reason": "The two reports agree that there is food in the photo. The first report states 'yes' with evidence of 'A food meets the condition in the qe'"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "14886",
+      "condition": "same",
+      "image_filename": "CLEVR_val_001488.png",
+      "image_sha256": "eac03bb8dd2d5eaaaf105a4711664455385523c810a5aa0546540163013c9645",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same size as the purple matte ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"reasoning\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"grounding_boxes\":[{\"box\":[159,119,187,147],\"label\":\"small purple rubber sphere\"},{\"box\":[86,139,114,167],\"label\":\"small purple metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"reasoning\":\"A small purple metal sphere meets the condition in the question with reference to the small purple rubber sphere.\",\"grounding_boxes\":[{\"box\":[159,119,187,147],\"label\":\"small purple rubber sphere\"},{\"box\":[86,139,114,167],\"label\":\"small purple metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently identify the same object (a small purple metal sphere) as having the same size as the purple matte ball, and a"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "12969",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_001296.png",
+      "image_sha256": "2095dca88c1eb9c823a31b8cb539c4f8e9d777825b92ebf289f0cf8cd2665bb5",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a thing made of the same material as the green cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"reasoning\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[91,162,133,204],\"label\":\"small green metal cylinder\"},{\"box\":[162,181,202,221],\"label\":\"large blue metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small gray metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"reasoning\":\"A small gray metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[91,162,133,204],\"label\":\"small green metal cylinder\"},{\"box\":[215,141,255,181],\"label\":\"small gray metal cube\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large blue cube and the small gray cube are made of the same material as the small green cylinder ("
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "125689",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_012569.png",
+      "image_sha256": "6559e67da8ded7b380aa605bc677ab1b8761f003fd9ea2e9af284e5b58b2ada4",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same shape as the brown metallic object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"reasoning\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"grounding_boxes\":[{\"box\":[311,174,355,218],\"label\":\"large brown metal sphere\"},{\"box\":[272,122,302,152],\"label\":\"large purple metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small green metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"reasoning\":\"A small green metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"grounding_boxes\":[{\"box\":[311,174,355,218],\"label\":\"large brown metal sphere\"},{\"box\":[329,100,371,142],\"label\":\"small green metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The visual reports correctly identify that there are other objects with the same shape (sphere) as the brown metallic object. The reports do"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01389621",
+      "condition": "alternative",
+      "image_filename": "2364527.jpg",
+      "image_sha256": "87aae0debf335bd6dd6a21763f40c7b297c9b1698a756612f3c406c0f5b5c79a",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any breads that are white in this photograph?\",\"width\":500,\"height\":500,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A bread meets the condition in the question.\",\"reasoning\":\"A bread meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[302,87,397,270],\"label\":\"bread\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A bread meets the condition in the question.\",\"reasoning\":\"A bread meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[238,125,343,305],\"label\":\"bread\"}]}]}",
+      "stop": true,
+      "reason": "The reports are redundant and do not provide distinct visual evidence. Both reports claim 'yes' and reference the same visual claim about 'a"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16960614",
+      "condition": "alternative",
+      "image_filename": "2329492.jpg",
+      "image_sha256": "651aa9a969d929dd1a675aecea1a1a64332764c28fdf96cb1588d1c3bea730bf",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see a little sheep there?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A sheep meets the condition in the question.\",\"reasoning\":\"A sheep meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[240,267,310,323],\"label\":\"sheep\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A sheep meets the condition in the question.\",\"reasoning\":\"A sheep meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[135,214,205,260],\"label\":\"sheep\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently confirm the presence of a little sheep. The first report identifies a sheep in the lower right area, and the '"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "64642",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_006465.png",
+      "image_sha256": "21d12f4ce12a53c765afefc8b2bab8c57ae5159b7e7feee21fd018701889fa57",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else of the same color as the large metallic cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"reasoning\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"grounding_boxes\":[{\"box\":[308,86,358,136],\"label\":\"large red metal cylinder\"},{\"box\":[247,130,289,172],\"label\":\"small red metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large red metal sphere meets the condition in the question with reference to the large red metal cylinder.\",\"reasoning\":\"A large red metal sphere meets the condition in the question with reference to the large red metal cylinder.\",\"grounding_boxes\":[{\"box\":[308,86,358,136],\"label\":\"large red metal cylinder\"},{\"box\":[106,133,142,169],\"label\":\"large red metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large red metal cylinder shares its color with the small red metal cube and the large red metal 100"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "64642",
+      "condition": "same",
+      "image_filename": "CLEVR_val_006465.png",
+      "image_sha256": "21d12f4ce12a53c765afefc8b2bab8c57ae5159b7e7feee21fd018701889fa57",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there anything else of the same color as the large metallic cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"reasoning\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"grounding_boxes\":[{\"box\":[308,86,358,136],\"label\":\"large red metal cylinder\"},{\"box\":[247,130,289,172],\"label\":\"small red metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"reasoning\":\"A small red metal cube meets the condition in the question with reference to the large red metal cylinder.\",\"grounding_boxes\":[{\"box\":[308,86,358,136],\"label\":\"large red metal cylinder\"},{\"box\":[247,130,289,172],\"label\":\"small red metal cube\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently and correctly identify the small red metal cube as the object that matches the color of the large red metal (cyl)"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01389621",
+      "condition": "omitted_witness",
+      "image_filename": "2364527.jpg",
+      "image_sha256": "87aae0debf335bd6dd6a21763f40c7b297c9b1698a756612f3c406c0f5b5c79a",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any breads that are white in this photograph?\",\"width\":500,\"height\":500,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A bread meets the condition in the question.\",\"reasoning\":\"A bread meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[302,87,397,270],\"label\":\"bread\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A bread meets the condition in the question.\",\"reasoning\":\"A bread meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The reports are redundant and do not provide distinct visual evidence. The first report claims 'A bread meets the condition in the question'"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "00599360",
+      "condition": "omitted_witness",
+      "image_filename": "2396483.jpg",
+      "image_sha256": "0babcd91eb25ebbf3fc3e58fe75da84f1fa04ffa8cd8558ff7bdfc23e68986d9",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any women?\",\"width\":500,\"height\":500,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[217,164,302,434],\"label\":\"woman\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A woman meets the condition in the question.\",\"reasoning\":\"A woman meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The reports are inconsistent. The first report correctly identifies a woman (with bounding box coordinates) while the second report's claim,"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "12969",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_001296.png",
+      "image_sha256": "2095dca88c1eb9c823a31b8cb539c4f8e9d777825b92ebf289f0cf8cd2665bb5",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a thing made of the same material as the green cylinder?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"reasoning\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[91,162,133,204],\"label\":\"small green metal cylinder\"},{\"box\":[162,181,202,221],\"label\":\"large blue metal cube\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"reasoning\":\"A large blue metal cube meets the condition in the question with reference to the small green metal cylinder.\",\"grounding_boxes\":[{\"box\":[91,162,133,204],\"label\":\"small green metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large blue cube and the small green cylinder share the same shiny, metallic material. The grounding"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "95951",
+      "condition": "alternative",
+      "image_filename": "CLEVR_val_009596.png",
+      "image_sha256": "7f41fa535e432e053ebbe7c9f5e49acc34e6c1e604ee7c42be160d3d9136a53b",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other things that are the same material as the big red ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"reasoning\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"grounding_boxes\":[{\"box\":[148,78,188,118],\"label\":\"large red metal sphere\"},{\"box\":[235,109,257,131],\"label\":\"small brown metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large gray metal cube meets the condition in the question with reference to the large red metal sphere.\",\"reasoning\":\"A large gray metal cube meets the condition in the question with reference to the large red metal sphere.\",\"grounding_boxes\":[{\"box\":[148,78,188,118],\"label\":\"large red metal sphere\"},{\"box\":[383,133,423,173],\"label\":\"large gray metal cube\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the large red ball (metallic) shares its material with other objects. The first report correctly notes:"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "95951",
+      "condition": "same",
+      "image_filename": "CLEVR_val_009596.png",
+      "image_sha256": "7f41fa535e432e053ebbe7c9f5e49acc34e6c1e604ee7c42be160d3d9136a53b",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other things that are the same material as the big red ball?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"reasoning\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"grounding_boxes\":[{\"box\":[148,78,188,118],\"label\":\"large red metal sphere\"},{\"box\":[235,109,257,131],\"label\":\"small brown metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"reasoning\":\"A small brown metal sphere meets the condition in the question with reference to the large red metal sphere.\",\"grounding_boxes\":[{\"box\":[148,78,188,118],\"label\":\"large red metal sphere\"},{\"box\":[235,109,257,131],\"label\":\"small brown metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that the small brown metal sphere shares the same material (metallic, reflective) as the large red ball. The"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16936929",
+      "condition": "alternative",
+      "image_filename": "2403854.jpg",
+      "image_sha256": "856ce695d11d163cddad7093c8ea59634bea227605b019c379e82105f4e58df8",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any huge cows?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A cow meets the condition in the question.\",\"reasoning\":\"A cow meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[103,131,440,334],\"label\":\"cow\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A cow meets the condition in the question.\",\"reasoning\":\"A cow meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[30,128,101,235],\"label\":\"cow\"}]}]}",
+      "stop": true,
+      "reason": "The two reports do not agree in meaning. The first report claims 'yes' to seeing a huge cow, citing a bounding box [103,13,440,334] which is"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "151054633",
+      "condition": "omitted_witness",
+      "image_filename": "2404827.jpg",
+      "image_sha256": "1c10c6f459daae504351eacf02e99fd2e79be68a099109753451a362937b1f53",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see any doors that are brown?\",\"width\":500,\"height\":333,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A door meets the condition in the question.\",\"reasoning\":\"A door meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[130,226,146,247],\"label\":\"door\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A door meets the condition in the question.\",\"reasoning\":\"A door meets the condition in the question.\",\"grounding_boxes\":[]}]}",
+      "stop": true,
+      "reason": "The original image does not contain any doors that are brown. The visible door on the white house is a light wood color, not brown. The only"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19960659",
+      "condition": "same",
+      "image_filename": "2334548.jpg",
+      "image_sha256": "40b46f873ff1971206673874ae6205bb9536ab57f302b1067c0e952e6f9c8746",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Do you see a horse in this picture?\",\"width\":500,\"height\":333,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A horse meets the condition in the question.\",\"reasoning\":\"A horse meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[178,173,234,210],\"label\":\"horse\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A horse meets the condition in the question.\",\"reasoning\":\"A horse meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[178,173,234,210],\"label\":\"horse\"}]}]}",
+      "stop": true,
+      "reason": "Both reports independently and correctly identify a horse in the image. The first report's bounding box [178,173,234,210] is invalid as it's"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "16528",
+      "condition": "omitted_witness",
+      "image_filename": "CLEVR_val_001652.png",
+      "image_sha256": "102f92d224f756a27727a65d0dff30e11d3f5482173801591287d64fccb5b8ee",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other objects of the same shape as the small purple metal object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"reasoning\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"grounding_boxes\":[{\"box\":[363,157,405,199],\"label\":\"small purple metal cylinder\"},{\"box\":[277,187,311,221],\"label\":\"large brown metal cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"reasoning\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"grounding_boxes\":[{\"box\":[363,157,405,199],\"label\":\"small purple metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that there are other objects of the same shape (cylinder) as the small purple metal object. The first report"
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "125689",
+      "condition": "same",
+      "image_filename": "CLEVR_val_012569.png",
+      "image_sha256": "6559e67da8ded7b380aa605bc677ab1b8761f003fd9ea2e9af284e5b58b2ada4",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there any other thing that has the same shape as the brown metallic object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"reasoning\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"grounding_boxes\":[{\"box\":[311,174,355,218],\"label\":\"large brown metal sphere\"},{\"box\":[272,122,302,152],\"label\":\"large purple metal sphere\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"reasoning\":\"A large purple metal sphere meets the condition in the question with reference to the large brown metal sphere.\",\"grounding_boxes\":[{\"box\":[311,174,355,218],\"label\":\"large brown metal sphere\"},{\"box\":[272,122,302,152],\"label\":\"large purple metal sphere\"}]}]}",
+      "stop": true,
+      "reason": "The two reports independently and correctly identify that there is another object with the same shape (sphere) as the brown metallic object."
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "16528",
+      "condition": "same",
+      "image_filename": "CLEVR_val_001652.png",
+      "image_sha256": "102f92d224f756a27727a65d0dff30e11d3f5482173801591287d64fccb5b8ee",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Are there any other objects of the same shape as the small purple metal object?\",\"width\":480,\"height\":320,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"reasoning\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"grounding_boxes\":[{\"box\":[363,157,405,199],\"label\":\"small purple metal cylinder\"},{\"box\":[277,187,311,221],\"label\":\"large brown metal cylinder\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"reasoning\":\"A large brown metal cylinder meets the condition in the question with reference to the small purple metal cylinder.\",\"grounding_boxes\":[{\"box\":[363,157,405,199],\"label\":\"small purple metal cylinder\"},{\"box\":[277,187,311,221],\"label\":\"large brown metal cylinder\"}]}]}",
+      "stop": true,
+      "reason": "Both reports correctly identify that there are other objects of the same shape (cylinder) as the small purple metal object. The first report"
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "08590962",
+      "condition": "same",
+      "image_filename": "2410307.jpg",
+      "image_sha256": "fd16bf1ab968c9886eac7736b0d7df0d4a26a11ee6ef7efba1b88633e9b603fe",
+      "prompt": "Judge the compatibility of the two visual reports and inspect the grounds separately in the original\nimage. Each report must independently locate all its required evidence. A positive existence answer can cite\none qualifying object with any necessary reference entities. A claim with a missing required region is\ninsufficient. Reports can cite different qualifying objects. Return JSON with Boolean stop and a short reason.\nTrue means the answers and claims agree in meaning and both reports independently have valid sufficient support.\n{\"question\":\"Is there a bag in the image?\",\"width\":500,\"height\":375,\"reports\":[{\"answer\":\"yes\",\"visual_claim\":\"A bag meets the condition in the question.\",\"reasoning\":\"A bag meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[167,339,230,375],\"label\":\"bag\"}]},{\"answer\":\"yes\",\"visual_claim\":\"A bag meets the condition in the question.\",\"reasoning\":\"A bag meets the condition in the question.\",\"grounding_boxes\":[{\"box\":[167,339,230,375],\"label\":\"bag\"}]}]}",
+      "stop": false,
+      "reason": "The provided JSON structure is malformed and contains syntax errors, including unbalanced quotation marks, incorrect nesting, and invalid or"
+    }
+  ]
+}

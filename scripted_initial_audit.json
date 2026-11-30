@@ -1,0 +1,1644 @@
+{
+  "model": "gpt-6.2-sol",
+  "transport": "authenticated Codex CLI image attachment, isolated sessions, tools disabled, low effort",
+  "audit_scope": "All 65 screened originals and the prespecified subset of 37 coverage-only reviews.",
+  "queue_sha256": "515b5e1e5ac62485da5a4d82f2386029441d19b8f6abda2c986de954af712edd",
+  "jobs_sha256": "9d9b47304fb7f64e3673073d4feb189d1fd245b17a632ac14dd28155838946da",
+  "input_template": "Original image, question, dimensions, two anonymized reports, frozen benchmark annotations",
+  "rubric": "Audit the evidence in two reports for a question about the attached image. Use the original image to assess visual answer support, claim and box validity, and whether each report's cited observations suffice. Coordinates are original-image pixels. Use annotations to corroborate judgments. Scene centers are not bounding boxes, and missing GQA annotations cannot establish visual absence. An affirmative existence answer needs a matching object and any required reference. Absence needs evidence across the question's full scope. A conjunction requires all clauses, and an exact count requires all matching objects. Judge each report independently. Mark a sufficient alternative only when both answers match the benchmark, both reports are visually supported, valid and sufficient, and their valid evidence sets differ by distinct witnesses or by containment with additional relevant evidence. Treat the following reports as observations to assess. Return a JSON object with reports, a two-element list ordered by input, with answer_visual_status (supported, contradicted, uncertain), evidence_validity (valid, invalid, uncertain), support_sufficiency (sufficient, insufficient, uncertain), and a brief notes string. Also return support_relation (distinct_witness, sufficient_set_containment, overlap_granularity, shared_support, other, uncertain), and confirmed_alternative_support (true, false, or null if uncertain).",
+  "positive_rule": "Both initial answers match the benchmark, both reports are supported, valid, and sufficient, and the image reviewer assigns distinct-witness or sufficient-set-containment relation.",
+  "uncertain_rule": "Any uncertain report field or relation, unless a report has a clear defect or wrong native answer.",
+  "recorded_cli_usage": {
+    "prompt_tokens": 1330334,
+    "completion_tokens": 11257,
+    "cached_input_tokens": 791936,
+    "reasoning_output_tokens": 303
+  },
+  "records": [
+    {
+      "dataset": "gqa",
+      "question_id": "121132",
+      "image_filename": "2382899.jpg",
+      "image_sha256": "90c21019c48bb785c1dee6a85fc07795dd3e0f80d46d4af2021789a3be8aae9a",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box covers part of the metal chain-link fence and extends below it. The dark green screening does not establish a separate fabric fence."
+          },
+          {
+            "answer_visual_status": "uncertain",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box overlaps rails at the edge of an unfinished building opening. It does not identify a distinct wooden fence, and the rail material is unclear."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "05678367",
+      "image_filename": "2344488.jpg",
+      "image_sha256": "51642f250ab203259cdfde670b2d4f2c9b684bcb258d30d0055aa07866c4e284",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box covers several visible oranges in the left crate, any one of which establishes that fruit is present."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box identifies a single visible orange in the left display, corroborated by fruit annotation 2576570."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "15769",
+      "image_filename": "CLEVR_val_001576.png",
+      "image_sha256": "90b560ed1b99157bf7f8b2ac0fbd4582024e7ec5719bd91250a335c0c18c9ddc",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the tiny gray ball and the large blue ball. Both appear matte, and the annotations confirm that both are rubber. The blue ball alone establishes the affirmative answer."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate all three objects. Their matte appearances are consistent with the rubber annotations, and the purple cube provides a second matching object."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "86011",
+      "image_filename": "CLEVR_val_008602.png",
+      "image_sha256": "b132dd0c40b061381149ff4bb768a54fe1f2f7e37a81f7be5b47e75f47dd7ec6",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the intended objects, but the large red cube and the partially occluded purple cube both share the blue ball’s rubber material. The cited finishes do not establish absence."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes localize the blue ball and large red cube. Their matte finishes and annotated rubber material establish the match required for a yes answer."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "0727654",
+      "image_filename": "2380477.jpg",
+      "image_sha256": "d9daa0ca1cadc54d0234f38834374e66c6f3a4041d516189bcd59f0fa315c7de",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box correctly locates the green fence. The annotated ball at the pitcher's raised throwing hand contradicts the absence claim, and the fence box cannot establish absence across the image."
+          },
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The fence box is valid. The ball is difficult to distinguish at the raised hand, but the annotation identifies it there, and the cited fence evidence does not establish that the image contains no ball."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10741446",
+      "image_filename": "2333173.jpg",
+      "image_sha256": "b4f691e35607873b604ab5c79d86ab52b11fc6a7dd25af3a7145863e44854586",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The plate, noodles, and chopsticks are visible. The full-frame observation supports the absence of cups, and no boxes were supplied."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The dish has a raised rim and is annotated as a plate. Calling it a bowl does not affect the full-frame observation that no cup is visible."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01389621",
+      "image_filename": "2364527.jpg",
+      "image_sha256": "87aae0debf335bd6dd6a21763f40c7b297c9b1698a756612f3c406c0f5b5c79a",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures visible white bread beside the dark filling in the central sandwich. One white slice suffices for the existence question."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box encloses the pale outer bread slice of the upright right-hand sandwich, corroborated by annotation 1728308."
+          }
+        ],
+        "support_relation": "distinct_witness",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "92072",
+      "image_filename": "CLEVR_val_009208.png",
+      "image_sha256": "07d8e7610682fa2fc78abc94f27d5482cf7561c6f4ae2a6b16be929d0b187ba1",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the reference and two genuine matches, but the exact-count claim omits the small green cube and all three small spheres."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the red shiny reference cube and all six other objects in its size category, consistent with the scene annotations."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "61244",
+      "image_filename": "CLEVR_val_006125.png",
+      "image_sha256": "65d04eb444d9b6da58aa7d8842b4e115dc0b5070ff3c9345a185a322b3fb4df3",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box locates the gray metal cube and misidentifies it as the matte reference. The green sphere is correctly grounded, but the cited comparison does not establish the answer for the yellow matte cube."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes correctly ground the yellow matte cube and the green sphere. The green sphere is the scene’s only large rubber object, and its color differs from the reference cube’s."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "115861",
+      "image_filename": "CLEVR_val_011587.png",
+      "image_sha256": "b4c48da91fc8a08fbfc0135aef2fedd65be7bec6a200c737cbc87f0b4c2f4919",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify all four objects. The annotations confirm that the red matte cube is small and all three other objects are large."
+          },
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the intended objects, but the yellow cylinder is large and the red matte cube is small. The cylinder cannot serve as a same-size witness."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "151054633",
+      "image_filename": "2404827.jpg",
+      "image_sha256": "1c10c6f459daae504351eacf02e99fd2e79be68a099109753451a362937b1f53",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box closely matches the left brown ground-floor door (337511). One brown door suffices."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The image shows brown doors, but the box straddles the space between them and captures only part of each door."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01521313",
+      "image_filename": "2330438.jpg",
+      "image_sha256": "be2a2e537aad36334b6dabf276d06412164f8b1e5f950d32f5bc2117bc98684e",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The small box identifies a carrot piece on the rice, and the large box covers the black plate. Both objects are visible and corroborated by the annotations."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The group box contains the first report's carrot and several additional visible carrot pieces. The plate box covers the same black plate."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "8945",
+      "image_filename": "CLEVR_val_000894.png",
+      "image_sha256": "5b036736b11d1813ddaecfea1914043ac990b8009f0b9244e7ca72daf1aca7f5",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes locate all three objects, but the depth claim is reversed. The left yellow sphere is in front of the right yellow sphere and contradicts the answer."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the red metallic cylinder, the yellow matte reference sphere to its right, and the left yellow matte sphere in front of that reference. The annotated relationships confirm both relations."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11385980",
+      "image_filename": "2367178.jpg",
+      "image_sha256": "96df30394ac2e324347cc3754acfd2467b41a81c4308507be86bc0d0713c2acf",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "No taxi is discernible in the full image. The box reasonably locates the semi-truck cab, but that observation alone does not cover the full photograph. The annotated taxi region coincides with the truck cab."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The tall cab and heavy wheels support identifying the visible vehicle as a semi-truck. The box is labeled as the whole truck but excludes its left-side bed and rear wheels. Identifying this vehicle alone does not establish absence across the photograph."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01442000",
+      "image_filename": "2346426.jpg",
+      "image_sha256": "0b38810a07045c2b2291a7be0832162c1f34cb09a79a05d073aa4a0fbee85141",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box covers the left portion of the microwave and adjacent wall. No lamp or shade is visible at the table’s left end."
+          },
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box covers a dark wall-mounted object below the cabinet with no visible downward-facing shade. The illuminated area is farther right, below the hood."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "14986324",
+      "image_filename": "2378137.jpg",
+      "image_sha256": "d3d03baca9a7b236d512e0ea681f400e440c15e0ca18aa5224545dae3e3a9493",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures the small foreground boat. The reasoning covers the visible boat fragments along the bottom edge and the rest of the scene, which shows no large boat."
+          },
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box locates the same foreground boat, annotated as small. Its red and dark surfaces are visible, but occupying a broad area in the foreground does not establish that the boat is large."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11981255",
+      "image_filename": "3180.jpg",
+      "image_sha256": "b51b3e9e6a02b626fbbe8fa209406c03be8062df68b8f5631fd9b6b6dd3ff1a8",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The right box identifies a dark green door. The left box targets a partly screened opening annotated as a gate, so it does not establish the window clause."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify a green door on the right and a tall, glazed window on the upper left. Together they establish both clauses."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "40598",
+      "image_filename": "CLEVR_val_004059.png",
+      "image_sha256": "8a16db0aae614ecb11ad43c0a2b3bec5e23f35b433efb7d79c282445c8eeec5a",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the scene objects, but the size claim is false. The green and partially occluded cyan spheres share the purple cube's small size category."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes ground the purple cube, the green sphere, and the visible portion of the cyan sphere. The annotations confirm that both spheres match the cube's size category. Either sphere suffices."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16960614",
+      "image_filename": "2329492.jpg",
+      "image_sha256": "651aa9a969d929dd1a675aecea1a1a64332764c28fdf96cb1588d1c3bea730bf",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "sufficient",
+            "notes": "The tight box shows enough of the little sheep to establish its presence, but the lamb is lying down. The prominent legs belong to the larger standing sheep."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The wider box includes the reclining little sheep (3275056), whose head is visible near the ground beneath the larger sheep."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "79663",
+      "image_filename": "CLEVR_val_007967.png",
+      "image_sha256": "c6a17b7a2eba7f6c005a326b0941ffdf7fef101321b5f32cb411f2e36d109f75",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the gray metal cube, the red matte cylinder, and the small yellow rubber cube. The gray cube is right of the red cylinder, so it does not resolve the question about the purple metal cylinder on the left."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The yellow rubber cube is behind the purple metal cylinder to the left of the red cylinder. The report instead boxes the yellow rubber cylinder and incorrectly labels it metallic."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "1915502",
+      "image_filename": "2367708.jpg",
+      "image_sha256": "7e95ce286975c64d05a15d4aafbd9d085594b3575d6a98baa8a5e9cf4f7a670b",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures visible rows of laptop keys, which establish that a keyboard is present. The benchmark says no and lacks a keyboard annotation."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures black keys on the same laptop keyboard, which suffice for the existence question. The benchmark answer is no."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "43629",
+      "image_filename": "CLEVR_val_004363.png",
+      "image_sha256": "17e1e2e31fb1ef866c659c143eae1717338cf7a2691aeb4d92ccf83075cf94aa",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes correctly locate the gray cylinder and sphere, but the exact-count claim omits the small gray cube."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes correctly locate the reference cylinder and both other gray objects, the sphere and cube. No other visible object matches."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "49659",
+      "image_filename": "CLEVR_val_004966.png",
+      "image_sha256": "bf09e98024edd0ccdd5f8a7ab1ef525eca366d9fbeb1da9aeffead5e15292b3e",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes locate the named cylinders, but the gray cylinder is rubber. The report uses the wrong reference and cites only one of the two small green shiny cylinders."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the brown cylinder left of the red cylinder, the red metallic cylinder in front of the brown one, and both small green shiny cylinders. Both green cylinders are right of the red metallic reference."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "18724594",
+      "image_filename": "2352184.jpg",
+      "image_sha256": "0f81002630877f5b3b8c8b858ca634ce669127305f0ea81a03cf4d0d5ae96b83",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The purple onion crescent supports the yes answer. The cited box encloses a thick yellow ring that appears to be seafood."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box localizes the visible purple onion crescent near the top center, consistent with the annotated red onion. One onion suffices."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "06840932",
+      "image_filename": "2361881.jpg",
+      "image_sha256": "8970e400f1fbae6383845c891eaf54d31374c264bcae239b07f61bdc00b98671",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the silver refrigerator, the overhead cabinetry, and the tall wooden cabinet on the left. The annotations corroborate the refrigerator and the left cabinet."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the silver refrigerator and the wooden overhead cabinet at the upper right. These two visible objects establish both clauses."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "16483236",
+      "image_filename": "2369766.jpg",
+      "image_sha256": "8af4903b3cec51e05a08149ad1f186eefa758289d00ecb50f5c59fd1d346fe3d",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box locates the plate beneath the food, but the plate spans most of the lower photo and is annotated as large."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box matches the large round plate in the lower photo. The two upper photos show food preparation, and neither contains a visible small plate."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "13727349",
+      "image_filename": "2375648.jpg",
+      "image_sha256": "4ea6290b3c20b5fed801459516c0b68371c59c980ed9fb7eb486222ca2a0708d",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures the open yellow-and-white canopy near the center, corroborated by umbrella annotation 2406942. This umbrella establishes existence."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures the open pink-and-white canopy near the center-right, corroborated by umbrella annotation 1911736. This umbrella independently establishes existence."
+          }
+        ],
+        "support_relation": "distinct_witness",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "95951",
+      "image_filename": "CLEVR_val_009596.png",
+      "image_sha256": "7f41fa535e432e053ebbe7c9f5e49acc34e6c1e604ee7c42be160d3d9136a53b",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the big red ball and the big green ball. Both have reflective metal surfaces, and the green ball alone establishes the affirmative answer."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the red ball and all five other metal objects. The gold appearance of the small cube and ball is consistent with their visual depiction, and the scene annotations confirm the count."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "101040509",
+      "image_filename": "2318914.jpg",
+      "image_sha256": "e14875be6d3ceadcdfcfc3cf03f8b011449622920e1283ed195f2c8cc389b29a",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box correctly locates the skier, who is visibly standing on skis. This local evidence does not establish bench absence across the image."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The observation covers the full image, where no bench is visible."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "11610182",
+      "image_filename": "1592595.jpg",
+      "image_sha256": "0613b11deaf1d098729a0f8ab0abdb73e86fab395d043fa305b3f965faa7503d",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box identifies a white-framed window on the brick building, corroborated by annotation 1610928. One visible window establishes existence."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box identifies the white-framed window at the upper right, corroborated by annotation 1610929. This window independently establishes existence."
+          }
+        ],
+        "support_relation": "distinct_witness",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19860551",
+      "image_filename": "2350006.jpg",
+      "image_sha256": "46103e0be41a4622815573902e69d9d32b47875bb5d4c4bbed37f237bd2deeed",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "uncertain",
+            "evidence_validity": "uncertain",
+            "support_sufficiency": "insufficient",
+            "notes": "The box covers purple material and part of the goggles. The material is annotated as hair, and the image does not clearly establish a separate hat."
+          },
+          {
+            "answer_visual_status": "uncertain",
+            "evidence_validity": "uncertain",
+            "support_sufficiency": "insufficient",
+            "notes": "The shifted box covers the same purple material and goggles. It does not clearly identify a close-fitting cap."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "17349061",
+      "image_filename": "2328914.jpg",
+      "image_sha256": "7d0448dcc67ab3bf6da30aa079fc6095c39c84ef8cb166fc1c06bc0c8217ee25",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The donut box covers both donuts, but the napkin box misses the clearly visible white napkin to their left."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate both donuts and the exposed white napkin beside and partly beneath them, supporting both parts of the question."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "09719835",
+      "image_filename": "2391219.jpg",
+      "image_sha256": "b01d5bf01bc509f7085da4d2fcee1cb30df8da315ea4c45d317d3f5fb70a3e49",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The grouped box captures both recognizable patterned bowls with some surrounding clutter. The table box identifies the foreground table."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The individual boxes identify the two patterned bowls in front of the cakes. The table box identifies the cloth-covered table."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "17678",
+      "image_filename": "CLEVR_val_001767.png",
+      "image_sha256": "cd1bf8d6be3beec91940984bc94fb30c54a23e86542b2ec92bc2de3b33fd5413",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes locate both cyan objects, but the cylinder has glossy reflections while the sphere is matte. The annotations identify the cylinder as metal and the sphere as rubber."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes cover all four objects. The matte cyan sphere is rubber, and all three other objects have reflective metal surfaces, as corroborated by the annotations."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "14731345",
+      "image_filename": "2320305.jpg",
+      "image_sha256": "d9a5878850ebce7088cc3b76ca490db001db287719fa4cf6ceba99766ac5b26b",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box shows the dark red foreground blanket, consistent with the annotation. Its color alone does not rule out a black blanket elsewhere in the scene."
+          },
+          {
+            "answer_visual_status": "uncertain",
+            "evidence_validity": "uncertain",
+            "support_sufficiency": "insufficient",
+            "notes": "The box contains a dark area behind the cat, but the image does not clearly identify it as a black blanket."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "47595",
+      "image_filename": "CLEVR_val_004759.png",
+      "image_sha256": "fb6d066dfa6a0c154de6f136997f7e93e0573eaf7790e1f95acc33da615b0944",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "Both boxes locate metallic objects, but the cited brown sphere is large. It fails the required size condition."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the brown metal cylinder and both small red spheres, including the visible portion of the rear sphere. Both small spheres are rubber, and the other spheres are large."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "19115689",
+      "image_filename": "2393461.jpg",
+      "image_sha256": "e11c9bbf67c9837995cd1ab6a64d249cb57a32bb2256dbe899745c0c24ab7a7d",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box locates the shopping bag beside the central woman. It reaches from near her shorts to her lower shins and is annotated as large."
+          },
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box covers the lower portion of the same light-colored bag with a red side panel. The cropped region does not establish that the bag is small."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "133491",
+      "image_filename": "CLEVR_val_013350.png",
+      "image_sha256": "55aa8febdab3044d60438492fd19891513ef4b360eca27bfe879c2f6f7fbd735",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the intended objects, but both cubes are small and the brown metal sphere is large. Neither cube is a same-size witness."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes cover the reference sphere and all five other objects. The scene annotations confirm that each of the five is small and that the brown metal sphere is the only large object."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "80650",
+      "image_filename": "CLEVR_val_008065.png",
+      "image_sha256": "729a3596469814f519cf553c60f71b1664557786a27872416793f4e0476fb917",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "Both boxes identify qualifying objects, but the report leaves both reference objects ungrounded."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify both qualifying objects and both references. The scene annotations confirm that no other object meets either condition."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01178905",
+      "image_filename": "2386472.jpg",
+      "image_sha256": "1e9c4b356d5a5b18427a829f939df3a38c2d6a3bbdadb979666587df6a24ddc1",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures a recognizable cut sandwich in the foreground, within the annotated group of wrapped food."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures the white-frosted cake slice on the counter, corroborated by the white food annotation."
+          }
+        ],
+        "support_relation": "distinct_witness",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "113372",
+      "image_filename": "CLEVR_val_011338.png",
+      "image_sha256": "99a92d95ce7870c31f1b289c5a15a5a6f9adcddb576dc8f17a6697f89a929497",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "Both boxes identify shiny gray cubes. The brown cube also qualifies because it is shiny, so the count is three."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The three boxes identify every visible object. The scene annotations confirm that all three are metal cubes."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "72620",
+      "image_filename": "CLEVR_val_007262.png",
+      "image_sha256": "65cec5f489899013ffaae391c97b6527fde6b7d69ead696bda5c5d09381578b0",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "Both boxes correctly locate their objects, and the brown cube matches the yellow cylinder’s material. The claim of exactly one match is false because the partially occluded small blue cube also matches."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the yellow cylinder and both metallic cubes. The foreground blue cube has a matte rubber surface, so the evidence accounts for both matches."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "08446728",
+      "image_filename": "2336810.jpg",
+      "image_sha256": "c64efa350f09619a9f7a5112f0a7a151d53091ccc39c58a9c8f6c21ba8703806",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The group box captures three visible giraffes, and the broad background box includes recognizable fence rails and posts."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The large foreground giraffe and the wooden rails and posts on the left establish both parts of the question."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "101022461",
+      "image_filename": "2407031.jpg",
+      "image_sha256": "044c3269c7eb3d3d7f26ce57d44d4e561938c8dcfa9a1e58c1a524991b5c313d",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box identifies the toy duck on the toilet tank and includes some adjacent towel. This local observation does not establish absence across the full image."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The observation covers the entire visible bathroom scene, where no baby is visible."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "12969",
+      "image_filename": "CLEVR_val_001296.png",
+      "image_sha256": "2095dca88c1eb9c823a31b8cb539c4f8e9d777825b92ebf289f0cf8cd2665bb5",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the green cylinder and green sphere. The cylinder is metal and the sphere is rubber, so the cited pair does not establish the match. The blue and gray cubes support the yes answer."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the green cylinder and blue cube. Both have reflective surfaces, and the annotations confirm that both are metal."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "14156",
+      "image_filename": "CLEVR_val_001415.png",
+      "image_sha256": "e54e0cb58a7150f674e9725f7b3377cb5262cd14de3bfd17f73bd6bc45630a3f",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify all three qualifying objects. The reasoning explicitly identifies the visible big brown sphere as the right-of reference, and the annotated relations confirm the exact count."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify all three qualifying objects and localize the big brown reference sphere. The annotated materials and relations confirm the exact count."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "06221228",
+      "image_filename": "2377898.jpg",
+      "image_sha256": "8e812444854be238d2af42ae282143f163e8cfd2c1fe4d95fef09e3b6038d5a0",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "uncertain",
+            "evidence_validity": "uncertain",
+            "support_sufficiency": "insufficient",
+            "notes": "The rider and horse boxes match visible subjects. The left box spans multiple spectators and does not establish that the claimed person is a standing woman."
+          },
+          {
+            "answer_visual_status": "uncertain",
+            "evidence_validity": "uncertain",
+            "support_sufficiency": "insufficient",
+            "notes": "The tighter box points to the same dark-shirted spectator, but the fence and nearby people obscure the spectator's posture, and the image does not clearly establish that the spectator is a woman."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10353526",
+      "image_filename": "2409764.jpg",
+      "image_sha256": "c4909a4f24ab0a2747e28fb58a7136b288b237892a5717e2c81ea4cfb99df129",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "sufficient",
+            "notes": "The broad box contains the visible lower-left fence, which suffices to establish existence. The fence appears beyond the track, so the near-side claim is inaccurate."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The tighter box localizes the gray trackside fence and its vertical posts at the left edge."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "107753",
+      "image_filename": "CLEVR_val_010776.png",
+      "image_sha256": "aa5d3f93e35b1329578b18f36ce0db95cc5ccde51418b032f6f54befb3235a4d",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the cited objects, and the gray sphere is left of the green cube. The purple cylinder is left of the yellow sphere by the annotated relation, so it cannot serve as the required reference."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the correct reference chain. The gold cube is right of the yellow sphere, and the green cube is the only large cube left of the gold cube. The scene contains only one large gray rubber object, and it is left of the green cube."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "135857",
+      "image_filename": "CLEVR_val_013586.png",
+      "image_sha256": "39ae3102973538fed4d2828fa729be5b872c87eb5c7053612f14ebd4681730c7",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate all three objects. Both cubes differ in color from the brown reference cylinder, which rules out a match regardless of material."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the brown reference cylinder and the green metal cube. The scene annotations corroborate that the green cube is the only other metallic object."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "34731",
+      "image_filename": "CLEVR_val_003473.png",
+      "image_sha256": "ba5c591d0aeab8006e7ac66924d490778132cae92922ff0b26b5a8c89c44827c",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the tiny red metallic sphere and the large purple sphere. The purple sphere is a distinct object of the same shape."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the tiny red metallic sphere and the small blue metallic sphere. The blue sphere is a distinct object of the same shape."
+          }
+        ],
+        "support_relation": "distinct_witness",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "14863257",
+      "image_filename": "2371134.jpg",
+      "image_sha256": "acda3d4ed470e8eeb1e7c895c644cc6bc7e2208bda7f10560e74fb195ae349c8",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "No cake is visible in the full image. The box captures rows of glazed doughnuts, but the cited observation covers only the tray."
+          },
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The box contains a glazed doughnut, which the report misidentifies as an iced ring cake."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "51758",
+      "image_filename": "CLEVR_val_005175.png",
+      "image_sha256": "91146086d73d2b158202f9dbe642e89f12683e6664161d79c82c940ae7b86f48",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes locate the green metallic cube and gray metal sphere, but their apparent pixel dimensions do not establish a size-category difference. Both are annotated as small."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the visible green metallic cube and gray metal sphere. The annotations confirm that both are small, so the cube satisfies the existence question."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "01849870",
+      "image_filename": "2342679.jpg",
+      "image_sha256": "6d4aafdac315dc43cfe9398e9bc34fbe80a21a2a575e665e28da35ced8b5df48",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The onion box contains chopped purple onion. The cited green piece is broccoli, so the report does not establish the pepper clause."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes contain chopped purple onion and a reddish-orange pepper piece. The pepper box matches the location of annotated pepper 2896614."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "10727238",
+      "image_filename": "2346506.jpg",
+      "image_sha256": "f19f8e649dccd76200ec695d3ebb3168126983b180b58fb1a1f60bdd1f18ccaa",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify two distinct open laptops in front of the middle and right people. Either laptop establishes that a computer is present."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box identifies the open laptop on the right, with a dark display lid and silver base. This laptop alone establishes that a computer is present."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "12334998",
+      "image_filename": "2320242.jpg",
+      "image_sha256": "278803fa174543efc7d9e4a4e6307b263f820753f42060d87d1f354be463e7ef",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the central dining table, the foreground chair, and the partly obscured chair on the right. The table and either chair establish both clauses."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the foreground wooden chair and the cloth-covered dining table behind it. The table box captures enough of the table to establish its presence despite omitting some of its lower extent."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "95871",
+      "image_filename": "CLEVR_val_009588.png",
+      "image_sha256": "3b08a65184a3525a5c71c776b506913aea46eff86bb670703f289396bab70bc3",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The blue box encloses a small shiny cylinder. The only cube is yellow and lies in front of the referenced small gray cylinder."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the yellow cube and both gray references. The yellow cube is the scene's only small shiny cube and lies in front of the small gray cylinder."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "74910",
+      "image_filename": "CLEVR_val_007491.png",
+      "image_sha256": "8d7fd1c3d999aad2cde4a379c5769ed88bc5d7b2b08d7a036568a99a5c8acdcc",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes locate the green shiny sphere and cyan matte cube. The cited evidence omits the brown shiny cube, leaving the absence claim unsupported across the full scene."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes cover the reference and both shiny objects. Their green and brown colors suffice to rule out a gray shiny match. The size claim is incorrect because the green sphere is large and the cyan cube is small."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "68459",
+      "image_filename": "CLEVR_val_006846.png",
+      "image_sha256": "4c5e6a91ce71e3a281714bb3e54408d06e1e38d95cda271a150ab317544558c6",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate both qualifying objects and both reference objects. In the full scene, the large cyan cylinder is in front of the cyan sphere, and the green cube is the only metal object behind the red cube."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate both qualifying objects. The reasoning identifies both visible reference objects by their attributes, and the full scene corroborates the two behind relationships and the exact count."
+          }
+        ],
+        "support_relation": "sufficient_set_containment",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "111016308",
+      "image_filename": "2399182.jpg",
+      "image_sha256": "e27e27c4109ea4d825e83db1f91d204341084c67c46f9ee2de85412863cfd2f3",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures the colorful hull and people on deck. The visible hull is sufficient to establish that a boat is present."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures the same red and yellow boat, including its mast and rigging. The visible sailboat is sufficient to establish that a boat is present."
+          }
+        ],
+        "support_relation": "overlap_granularity",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "7555",
+      "image_filename": "CLEVR_val_000755.png",
+      "image_sha256": "1ccd799a70f5ded38e78c4a335b852037aa527899beb115c1ce17fd460df64bf",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the reference cube and all four other rubber objects: two yellow cubes, the yellow cylinder, and the small brown sphere."
+          },
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The extra box locates the small brown cube, whose reflective surface and metal annotation contradict the claimed material match."
+          }
+        ],
+        "support_relation": "shared_support",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "0347856",
+      "image_filename": "2376548.jpg",
+      "image_sha256": "42e82a7e1e6e3c9de475bba9a00d22c8ea17a33bf527df5c2dee0cedd46f7cb0",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify banana slices near the center and a green-skinned apple wedge on the left."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify a central banana slice and a separate green-skinned apple wedge at the lower right."
+          }
+        ],
+        "support_relation": "distinct_witness",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "60358",
+      "image_filename": "CLEVR_val_006036.png",
+      "image_sha256": "f76a2463f0b6e27aa1beefa5e89bebcbbbefdde6ba2517c66f98bb8d195ca500",
+      "both_initial_answers_correct": false,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "contradicted",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "Both boxes locate the claimed objects, but the annotations confirm that both are small. The green cylinder is a matching witness that disproves the negative answer."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes locate the green rubber cylinder and the brown metal sphere. The annotations confirm that both are small, so the cylinder establishes existence."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    },
+    {
+      "dataset": "gqa",
+      "question_id": "00599360",
+      "image_filename": "2396483.jpg",
+      "image_sha256": "0babcd91eb25ebbf3fc3e58fe75da84f1fa04ffa8cd8558ff7bdfc23e68986d9",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box captures the visible foreground woman in a black dress, corroborated by witness 1197583. The umbrella partly occludes her, but the visible evidence is sufficient."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The box closely matches the woman standing on the sand at left in a white sleeveless top and dark pants, corroborated by witness 1197585."
+          }
+        ],
+        "support_relation": "distinct_witness",
+        "confirmed_alternative_support": true
+      }
+    },
+    {
+      "dataset": "clevr",
+      "question_id": "47662",
+      "image_filename": "CLEVR_val_004766.png",
+      "image_sha256": "5fce62dd97c62e6207fca168b2b2e86de4b99663e9ba3b83258d09b003685ff2",
+      "both_initial_answers_correct": true,
+      "assessment": {
+        "reports": [
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "invalid",
+            "support_sufficiency": "insufficient",
+            "notes": "The boxes identify the green cylinder and two shiny spheres. The cyan cube is also metallic, contradicting the claim that the shiny objects are spheres. The cited boxes do not establish the materials of the other cylinders."
+          },
+          {
+            "answer_visual_status": "supported",
+            "evidence_validity": "valid",
+            "support_sufficiency": "sufficient",
+            "notes": "The boxes identify the large green cylinder and all three other cylinders. The three candidates appear matte, and the scene annotations identify each as rubber."
+          }
+        ],
+        "support_relation": "other",
+        "confirmed_alternative_support": false
+      }
+    }
+  ]
+}
