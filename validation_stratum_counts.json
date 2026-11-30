@@ -1,0 +1,18 @@
+{
+  "target": "All questions in each official validation split that meet the main cohort's eligibility criteria, before exclusions of prior-study images or enforcement of unique images",
+  "qualification_report_sha256": "a18f01c17f05783a384d30d604bb54ff1139e6e6b2e45890a5f768468c50bc52",
+  "question_counts": {
+    "clevr": {
+      "multiple": 3622,
+      "single": 6344,
+      "absent": 10230,
+      "completeness": 12589
+    },
+    "gqa": {
+      "multiple": 346,
+      "single": 824,
+      "absent": 1380,
+      "completeness": 1415
+    }
+  }
+}
